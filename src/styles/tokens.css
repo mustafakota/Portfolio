@@ -1,9 +1,52 @@
+/* Stand-ins with the same width as the real fonts, so nothing jumps when those arrive */
+@font-face {
+  font-family: 'Clash Stand-in';
+  src: local('Arial Bold'), local('Roboto Bold'), local('Arial'), local('Roboto');
+  size-adjust: 102%;
+}
+
+@font-face {
+  font-family: 'Inter Stand-in';
+  src: local('Arial'), local('Roboto');
+  size-adjust: 107%;
+}
+
 :root {
   /* Color Palette */
   --bg-color: #0d0d0e;
   --text-primary: #f5f5f5;
   --text-secondary: #b3b3b3;
   --accent-color: #ffffff;
+  --text-soft: #cfcfcf;
+  --signal-text: #ff6a35;
+  --good: #6fd08c;
+
+  /* Used with an opacity: lines and tints, and see-through page colour */
+  --ink: 255 255 255;
+  --paper: 13 13 14;
+  --shade: 1;
+
+  /* Surfaces */
+  --panel: #151517;
+  --well: #0d0d0e;
+  --inset: #222226;
+  --raised: #29292e;
+  --card: #232327;
+  --window: #121214;
+  --window-front: #151518;
+  --sheet: rgb(15 15 18 / 0.96);
+  --solid: #ffffff;
+  --on-solid: #000000;
+  --solid-hover: #d9d9d9;
+
+  /* The wireframe drawing */
+  --wire-page: #141416;
+  --wire-bar: #55555e;
+  --wire-line: #3c3c43;
+  --wire-box: #77777f;
+  --wire-label: #a5a5ad;
+  --wire-head: #c9c9cf;
+  --wire-head-light: #7f7f88;
 
   /* Glassmorphism Tokens */
   --glass-bg: rgba(255, 255, 255, 0.03);
@@ -11,9 +54,49 @@
   --glass-blur: 20px;
 
   /* Typography Fonts */
-  --font-heading: 'Clash Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Clash Display', 'Clash Stand-in', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', 'Inter Stand-in', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* Layout Container */
   --container-max-width: 1400px;
+}
+
+/* Light. Dark is the default; index.html sets the visitor's choice before anything is drawn. */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg-color: #f0f0f2;
+  --text-primary: #141416;
+  --text-secondary: #55555c;
+  --accent-color: #141416;
+  --text-soft: #3a3a40;
+  --signal-text: #b03a08;
+  --good: #17703a;
+
+  --ink: 20 20 24;
+  --paper: 240 240 242;
+  --shade: 0.34;
+
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-border: rgba(20, 20, 24, 0.1);
+
+  --panel: #ffffff;
+  --well: #e7e7ea;
+  --inset: #e2e2e6;
+  --raised: #ffffff;
+  --card: #ffffff;
+  --window: #ffffff;
+  --window-front: #ffffff;
+  --sheet: rgb(255 255 255 / 0.97);
+  --solid: #141416;
+  --on-solid: #ffffff;
+  --solid-hover: #3a3a40;
+
+  --wire-page: #fafafb;
+  --wire-bar: #b9b9c1;
+  --wire-line: #d3d3d9;
+  --wire-box: #8c8c96;
+  --wire-label: #5f5f68;
+  --wire-head: #45454d;
+  --wire-head-light: #8c8c96;
 }

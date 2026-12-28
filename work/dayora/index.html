@@ -4,13 +4,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dayora Case Study — Behavior-Driven Productivity Web App Design | Mustafa Kota</title>
+  <title>Dayora: Productivity App UX Case Study | Mustafa Kota</title>
   <meta name="description"
-    content="UX case study on Dayora: a behavior-driven productivity web app designed in Figma using emotional accountability, adaptive UI feedback, and psychological design to improve task completion." />
+    content="UX case study on Dayora, a productivity web app that changes its tone with how your day is going, to make procrastination harder to ignore." />
   <link rel="canonical" href="https://www.mustafakota.site/work/dayora/" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="author" content="Mustafa Kota" />
   <meta name="theme-color" content="#0d0d0e" />
+  <!-- The visitor's theme, set before anything is drawn. Dark unless they chose light. -->
+  <script>
+    try { if (localStorage.getItem('theme') === 'light') { document.documentElement.dataset.theme = 'light'; document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#f0f0f2') } } catch { /* storage blocked: stay dark */ }
+  </script>
 
   <!-- Favicon References -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -24,21 +28,23 @@
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Mustafa Kota" />
-  <meta property="og:title" content="Dayora Case Study — Behavior-Driven Productivity Web App Design" />
+  <meta property="og:title" content="Dayora, the to-do app that talks back" />
   <meta property="og:description"
-    content="How behavioral psychology and emotional UI design were used to build Dayora, exploring adaptive feedback and visual accountability to improve daily task focus." />
+    content="A productivity app that changes its tone with how your day is going." />
   <meta property="og:url" content="https://www.mustafakota.site/work/dayora/" />
-  <meta property="og:image" content="https://www.mustafakota.site/main%20ui.png" />
-  <meta property="og:image:secure_url" content="https://www.mustafakota.site/main%20ui.png" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:alt" content="Dayora Behavioral Productivity Web App Interface" />
+  <meta property="og:image" content="https://www.mustafakota.site/share/dayora.jpg" />
+  <meta property="og:image:secure_url" content="https://www.mustafakota.site/share/dayora.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The to-do list that talks back: a kind message in the evening and a blunt one late at night" />
 
   <!-- Twitter / X Cards -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Dayora Case Study — Productivity Web App Design | Mustafa Kota" />
+  <meta name="twitter:title" content="Dayora, the to-do app that talks back" />
   <meta name="twitter:description"
-    content="A behavior-driven productivity web app exploring adaptive feedback, emotional design, and visual accountability." />
-  <meta name="twitter:image" content="https://www.mustafakota.site/main%20ui.png" />
+    content="A productivity app that changes its tone with how your day is going." />
+  <meta name="twitter:image" content="https://www.mustafakota.site/share/dayora.jpg" />
 
   <!-- Inter & Clash Display Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,6 +56,8 @@
 
   <!-- Case Study Stylesheet -->
   <link rel="stylesheet" href="/src/styles/case-study.css" />
+  <link rel="stylesheet" href="/src/styles/story.css" />
+  <script type="module" src="/src/story/dayora.js"></script>
 
   <!-- Structured Data: Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -82,10 +90,11 @@
       {
         "@type": "Article",
         "@id": "https://www.mustafakota.site/work/dayora/#article",
-        "headline": "Dayora Case Study — Behavior-Driven Productivity Web App Design",
-        "description": "UX case study exploring behavioral UX and emotional accountability in productivity software.",
+        "headline": "Dayora: Productivity App UX Case Study",
+        "description": "UX case study on Dayora, a productivity web app that changes its tone with how your day is going, to make procrastination harder to ignore.",
         "author": {
           "@type": "Person",
+          "@id": "https://www.mustafakota.site/#person",
           "name": "Mustafa Kota",
           "url": "https://www.mustafakota.site/"
         },
@@ -95,8 +104,9 @@
           "url": "https://www.mustafakota.site/"
         },
         "mainEntityOfPage": "https://www.mustafakota.site/work/dayora/",
-        "image": "https://www.mustafakota.site/main%20ui.png",
+        "image": "https://www.mustafakota.site/share/dayora.jpg",
         "datePublished": "2026-03-10",
+        "dateModified": "2026-12-28",
         "keywords": ["Behavioral UX", "Productivity App", "UI/UX Case Study", "Emotional Design", "Figma Prototyping", "User Research"]
       }
     ]
@@ -113,7 +123,7 @@
   </script>
 </head>
 
-<body class="case-study-page">
+<body class="case-study-page is-story" id="top">
   <!-- Top Navigation Header -->
   <header class="cs-header">
     <a href="/" class="cs-logo" aria-label="Mustafa Kota Homepage">Mustafa.</a>
@@ -135,150 +145,165 @@
     <span class="current">Dayora</span>
   </nav>
 
-  <!-- Main Article Container -->
-  <main class="cs-main">
-    <!-- Hero Header -->
-    <header class="cs-hero">
-      <span class="cs-badge">Web Application • Behavioral UX &amp; Emotional Design</span>
-      <h1 class="cs-title">Dayora — Behavior-Driven Productivity &amp; Accountability System</h1>
-      <p class="cs-lead">
-        A behavior-driven productivity web app designed in Figma to combat chronic procrastination by replacing passive to-do lists with visual accountability, adaptive UI tone, and psychological feedback.
-      </p>
-
-      <!-- Metadata Grid -->
-      <div class="cs-meta-grid">
-        <div class="cs-meta-item">
-          <h4>My Role</h4>
-          <p>Productivity Web App Design &amp; User Research</p>
-        </div>
-        <div class="cs-meta-item">
-          <h4>Methodology</h4>
-          <p>Behavioral UX, Emotional UI, Usability Testing</p>
-        </div>
-        <div class="cs-meta-item">
-          <h4>Key Focus</h4>
-          <p>Emotional Accountability &amp; Time Boxing</p>
-        </div>
-        <div class="cs-meta-item">
-          <h4>Interactive Prototype</h4>
-          <a href="https://drive.google.com/file/d/1gZdq8Dm-iA4WViVPK25bKnsp2vM4wLqi/view?usp=sharing" target="_blank" rel="noopener noreferrer">View Case Documentation ↗</a>
-        </div>
-      </div>
+  <main>
+    <header class="story-top">
+      <h1>Dayora: the to-do list that talks back</h1>
+      <p>Most to-do lists stay polite, even when you avoid the same task for a week. I designed one that notices, and changes its tone.</p>
+      <dl class="story-facts">
+        <div><dt>My role</dt><dd>Research and app design</dd></div>
+        <div><dt>Type</dt><dd>Concept, designed in Figma</dd></div>
+        <div><dt>What I made</dt><dd>Two moods, task list, reports</dd></div>
+        <div><dt>Project file</dt><dd><a href="https://drive.google.com/file/d/1gZdq8Dm-iA4WViVPK25bKnsp2vM4wLqi/view?usp=sharing" target="_blank" rel="noopener noreferrer">Read the details</a></dd></div>
+      </dl>
     </header>
 
-    <!-- Primary macOS Window Preview -->
-    <div class="cs-window">
-      <div class="cs-window-bar">
-        <div class="cs-dots">
-          <span class="cs-dot red"></span>
-          <span class="cs-dot yellow"></span>
-          <span class="cs-dot green"></span>
+    <section class="scene" aria-label="From evening to late night">
+      <div class="scene-stage">
+        <canvas aria-hidden="true"></canvas>
+        <div class="scene-lines">
+          <p class="scene-line">In the evening, it’s kind.</p>
+          <p class="scene-line">Then the hours go by.</p>
+          <p class="scene-line">Late at night, it’s honest.</p>
         </div>
-        <div class="cs-pill">Dayora — Task Workspace &amp; Adaptive Focus Interface</div>
+        <div class="night">
+          <div class="night-screens">
+            <img src="/shots/dayora-tasks.webp" width="1901" height="1079" alt="Dayora in the evening, in calm green. It says: You’re doing well. Focus on the next item." />
+            <img class="night-late" src="/shots/dayora-detail.webp" width="1896" height="1077" alt="Dayora late at night, in red. It says: It’s late. You’re pretending to be productive. Go to sleep." />
+          </div>
+          <div class="night-pulse"></div>
+          <p class="night-clock" aria-hidden="true">7:00 pm</p>
+        </div>
       </div>
-      <img src="/main ui.png" alt="Dayora task management workspace featuring adaptive interface states and focus timers" loading="eager" />
-    </div>
-    <p class="cs-caption">Fig 3.1 — Dayora primary workspace designed with focused time blocking and reactive feedback.</p>
+    </section>
 
-    <!-- Deep Dive Article Content -->
-    <article class="cs-article">
-      <!-- Section 1 -->
-      <section class="cs-section">
-        <h2>01. The Problem with Neutral To-Do Lists</h2>
-        <p>
-          Traditional productivity apps act as passive storage lockers for tasks. You type in twenty items, close the app, and walk away. When you return, the interface remains completely neutral: whether you completed the task at 9 AM or delayed it for six days, the checkbox looks identical.
-        </p>
-        <p>
-          This causes "list fatigue" and passive avoidance. Users overestimate how much they can accomplish in a day, become overwhelmed by unchecked bullet points, and abandon the tool altogether.
-        </p>
-        <div class="cs-highlight-box">
-          <p>
-            <strong>Core Hypothesis:</strong> What if a task manager reacted honestly to how you actually execute? By adjusting visual tone, time estimation, and accountability cues based on execution pace, we can guide users toward realistic time management and sustained focus.
-          </p>
+    <section class="story-part">
+      <h2>Why lists stop working</h2>
+      <p>You write twenty things down, close the app and walk away. When you come back, nothing has changed. A task you did at nine and a task you avoided for six days look the same.</p>
+      <ul class="story-problems">
+        <li><strong>Nothing reacts</strong>The list looks the same on a good day and a bad one.</li>
+        <li><strong>Too much gets added</strong>Adding a task is easy, so people plan more than a day can hold.</li>
+        <li><strong>Avoiding is quiet</strong>Old tasks move to tomorrow and nobody says a word.</li>
+      </ul>
+    </section>
+
+    <section class="story-part">
+      <h2>Let it talk to you</h2>
+      <p>Change the time, then tick a task.</p>
+      <div class="talk" data-mood="evening" hidden>
+        <div class="story-choice" role="group" aria-label="Time of day">
+          <button type="button" aria-pressed="true" data-mood="evening">Evening</button>
+          <button type="button" aria-pressed="false" data-mood="late">Late night</button>
         </div>
-      </section>
-
-      <!-- Section 2 -->
-      <section class="cs-section">
-        <h2>02. Behavioral Principles Applied</h2>
-        <div class="cs-workflow-grid">
-          <div class="cs-card">
-            <div class="cs-card-num">PRINCIPLE 01</div>
-            <h4>Emotional Design States</h4>
-            <p>UI colors and copy adapt based on time of day and completed tasks. Gentle encouragement in the morning transforms into honest urgency as evening approaches.</p>
-          </div>
-          <div class="cs-card">
-            <div class="cs-card-num">PRINCIPLE 02</div>
-            <h4>Time Perception &amp; Caps</h4>
-            <p>Instead of infinite task dumping, users allocate realistic 30-minute to 90-minute blocks, visually confronting how many hours actually exist in a working day.</p>
-          </div>
-          <div class="cs-card">
-            <div class="cs-card-num">PRINCIPLE 03</div>
-            <h4>Visual Accountability</h4>
-            <p>Unfinished tasks do not simply roll over silently; they accumulate visible friction cues, prompting the user to either execute, delegate, or discard.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 3: Supporting Screenshot 1 -->
-      <div class="cs-window">
-        <div class="cs-window-bar">
-          <div class="cs-dots">
-            <span class="cs-dot red"></span>
-            <span class="cs-dot yellow"></span>
-            <span class="cs-dot green"></span>
-          </div>
-          <div class="cs-pill">Dayora — Habit Analytics &amp; Accountability Reports</div>
-        </div>
-        <img src="/analtics.png" alt="Dayora productivity analytics and habit performance dashboard" loading="lazy" />
-      </div>
-      <p class="cs-caption">Fig 3.2 — Habit analytics dashboard displaying completion patterns, peak productive hours, and friction bottlenecks.</p>
-
-      <!-- Section 4 -->
-      <section class="cs-section">
-        <h2>03. Interface Mechanics &amp; Usability Observations</h2>
-        <p>
-          During usability evaluations comparing standard passive checklist interfaces against Dayora's adaptive feedback model, testing revealed several key behavioral patterns:
-        </p>
-        <ul>
-          <li><strong>Improved Daily Task Focus:</strong> Testing demonstrated that time-capped commitment windows helped users avoid task dumping and maintain focus on high-priority items.</li>
-          <li><strong>Reduced Over-Commitment:</strong> Users naturally scoped fewer unachievable tasks per day, shifting emphasis from endless checklists to achievable daily execution.</li>
-          <li><strong>Positive Feedback on Honest UI:</strong> Rather than feeling micromanaged, users expressed appreciation for the system's candid visual reflections of their workday.</li>
+        <ul class="talk-tasks">
+          <li class="talk-task"><label><input type="checkbox" /><span><b>Python Practice</b><small></small></span></label></li>
+          <li class="talk-task"><label><input type="checkbox" checked /><span><b>UI/UX Design</b><small></small></span></label></li>
+          <li class="talk-task"><label><input type="checkbox" /><span><b>Gaming</b><small></small></span></label></li>
         </ul>
-      </section>
-
-      <!-- Section 5: Supporting Screenshot 2 -->
-      <div class="cs-window">
-        <div class="cs-window-bar">
-          <div class="cs-dots">
-            <span class="cs-dot red"></span>
-            <span class="cs-dot yellow"></span>
-            <span class="cs-dot green"></span>
+        <div class="talk-side">
+          <div aria-live="polite">
+            <p class="talk-title"></p>
+            <p class="talk-says"></p>
           </div>
-          <div class="cs-pill">Dayora — Detailed Task States &amp; Focus Sessions</div>
+          <div>
+            <p class="talk-score">Completion <b></b></p>
+            <div class="talk-bar" aria-hidden="true"><span></span></div>
+          </div>
         </div>
-        <img src="/Screenshot 2026-01-13 235110.png" alt="Dayora focused execution mode with contextual time blocks and minimal distraction" loading="lazy" />
       </div>
-      <p class="cs-caption">Fig 3.3 — Focused execution view stripping away secondary interface noise during active focus blocks.</p>
+      <p class="story-note" style="margin-top: 20px;">A small copy made for this page, using the app’s own words.</p>
+    </section>
 
-      <!-- Section 6 -->
-      <section class="cs-section">
-        <h2>04. Key Takeaways &amp; Design Philosophy</h2>
-        <p>
-          Dayora demonstrated that good product design is not merely about decorating inputs and buttons; it is about orchestrating human psychology, emotion, and interaction mechanics. Designing interfaces that acknowledge human cognitive vulnerabilities creates tools that are genuinely helpful rather than passively decorative.
-        </p>
-      </section>
-    </article>
+    <section class="story-part">
+      <h2>Honest, but not only about feelings</h2>
+      <p>The tone gets your attention. The rest of the screen helps you do something about it.</p>
+      <div class="tour">
+        <ul class="tour-list">
+          <li>
+            <button type="button" data-area="1227 246 494 178" aria-pressed="true">
+              <strong>It speaks first</strong>
+              One sentence tells you how the day is going.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="212 485 954 64" aria-pressed="false">
+              <strong>How long will it take?</strong>
+              You can add a time estimate to a task, so the plan has to fit a real day.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="1227 444 494 276" aria-pressed="false">
+              <strong>Done and not done, together</strong>
+              You can’t see one without the other.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="1227 740 494 197" aria-pressed="false">
+              <strong>Time you really spent</strong>
+              Hours worked are counted, not only boxes ticked.
+            </button>
+          </li>
+        </ul>
+        <div class="tour-view">
+          <img src="/shots/dayora-tasks.webp" width="1901" height="1079" alt="The Dayora task screen in its evening mood" loading="lazy" />
+          <span class="tour-frame" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
 
+    <section class="story-part">
+      <h2>See the week, not only today</h2>
+      <p>One bad evening doesn’t mean much. A pattern does.</p>
+      <div class="tour">
+        <ul class="tour-list">
+          <li>
+            <button type="button" data-area="179 117 1540 387" aria-pressed="true">
+              <strong>Which days work for you?</strong>
+              Weaker days turn orange, so they’re easy to spot.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="964 680 755 390" aria-pressed="false">
+              <strong>Did the important things get done?</strong>
+              High, medium and low priority are counted separately.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="179 680 755 390" aria-pressed="false">
+              <strong>Where does your time go?</strong>
+              Learning, work and personal tasks share one circle.
+            </button>
+          </li>
+        </ul>
+        <div class="tour-view">
+          <img src="/shots/dayora-analytics.webp" width="1898" height="1079" alt="The Dayora reports screen with weekly activity, categories and priorities" loading="lazy" />
+          <span class="tour-frame" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-part">
+      <h2>What I saw in testing</h2>
+      <p>I compared Dayora with a normal checklist. People planned fewer tasks they couldn’t finish, and stayed focused on the important ones.</p>
+      <p>The honest tone didn’t feel like being watched. They said they liked that it told the truth about their day.</p>
+    </section>
+
+    <section class="story-part is-end">
+      <h2>The words are part of the design</h2>
+      <p>Both screens have the same layout. Only the colours and the words change, and it feels like a different app.</p>
+      <a href="https://drive.google.com/file/d/1gZdq8Dm-iA4WViVPK25bKnsp2vM4wLqi/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cs-primary-cta">Read the project file ↗</a>
+    </section>
+
+    <div class="cs-main">
     <!-- Case Study Footer & Action Navigation -->
     <footer class="cs-footer">
       <div class="cs-footer-cta">
-        <h3>Have a web application or mobile concept in mind?</h3>
-        <p>Let's collaborate on user research, interaction flows, and high-fidelity interface design.</p>
+        <h3>Have an idea for an app?</h3>
+        <p>Tell me who it’s for and what they keep avoiding. It doesn’t need to be clear yet. <a href="/services/saas-design/">See how I design products</a>.</p>
         <a href="mailto:mustafakota88@gmail.com?subject=Productivity%20App%20Design" class="cs-primary-cta">
           Let's Talk About Your Idea
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
         </a>
+        <!--whatsapp: Hi Mustafa, I saw your Dayora project. I have an app idea.-->
       </div>
 
       <nav class="cs-project-nav" aria-label="Project Navigation">
@@ -292,7 +317,10 @@
         </a>
       </nav>
     </footer>
+    </div>
   </main>
+
+  <!--footer-->
 </body>
 
 </html>

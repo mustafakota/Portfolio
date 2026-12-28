@@ -4,6 +4,7 @@
    ========================================================================== */
 
 @import './tokens.css';
+@import './footer.css';
 
 :root {
   --case-study-max: 1200px;
@@ -36,10 +37,19 @@ html, body.case-study-page {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(13, 13, 14, 0.85);
+  background: rgb(var(--paper) / 0.85);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgb(var(--ink) / 0.08);
+}
+
+/* Blurring what scrolls behind it is heavy work for a phone */
+@media (max-width: 900px) {
+  .cs-header {
+    background: rgb(var(--paper) / 0.97);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 
 .cs-logo {
@@ -63,8 +73,8 @@ html, body.case-study-page {
   gap: 8px;
   padding: 8px 18px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgb(var(--ink) / 0.06);
+  border: 1px solid rgb(var(--ink) / 0.12);
   color: var(--text-primary);
   text-decoration: none;
   font-size: 0.875rem;
@@ -73,8 +83,8 @@ html, body.case-study-page {
 }
 
 .cs-back-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.25);
+  background: rgb(var(--ink) / 0.12);
+  border-color: rgb(var(--ink) / 0.25);
   transform: translateX(-2px);
 }
 
@@ -109,6 +119,8 @@ html, body.case-study-page {
 }
 
 .cs-breadcrumbs a {
+  padding: 10px 0;
+  margin: -10px 0;
   color: var(--text-secondary);
   text-decoration: none;
   transition: color 0.2s;
@@ -142,8 +154,8 @@ html, body.case-study-page {
   display: inline-block;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgb(var(--ink) / 0.05);
+  border: 1px solid rgb(var(--ink) / 0.1);
   color: var(--text-secondary);
   font-size: 0.8rem;
   font-weight: 600;
@@ -176,8 +188,8 @@ html, body.case-study-page {
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 20px;
   padding: 28px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgb(var(--ink) / 0.02);
+  border: 1px solid rgb(var(--ink) / 0.08);
   border-radius: 20px;
   margin-bottom: 60px;
 }
@@ -201,7 +213,7 @@ html, body.case-study-page {
 }
 
 .cs-meta-item a {
-  color: #60a5fa;
+  color: var(--link, #60a5fa);
   word-break: break-all;
 }
 
@@ -211,21 +223,21 @@ html, body.case-study-page {
 
 /* macOS Styled Screenshot Wrapper */
 .cs-window {
-  background: #18181b;
+  background: var(--window);
   border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgb(var(--ink) / 0.12);
+  box-shadow: 0 30px 60px rgb(0 0 0 / calc(0.6 * var(--shade)));
   overflow: hidden;
   margin: 60px 0;
 }
 
 .cs-window-bar {
-  background: #202024;
+  background: var(--inset);
   padding: 12px 18px;
   display: flex;
   align-items: center;
   gap: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgb(var(--ink) / 0.06);
 }
 
 .cs-dots {
@@ -248,11 +260,11 @@ html, body.case-study-page {
   flex: 1;
   max-width: 400px;
   margin: 0 auto;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgb(0 0 0 / calc(0.3 * var(--shade)));
   padding: 4px 12px;
   border-radius: 6px;
   font-size: 0.75rem;
-  color: #888;
+  color: var(--text-secondary);
   text-align: center;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -264,7 +276,7 @@ html, body.case-study-page {
   height: auto;
   display: block;
   object-fit: contain;
-  background-color: #0f0f10;
+  background-color: var(--window);
 }
 
 .cs-caption {
@@ -273,6 +285,71 @@ html, body.case-study-page {
   text-align: center;
   margin-top: -40px;
   margin-bottom: 60px;
+}
+
+/* Phone screens, side by side */
+.cs-phones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 300px));
+  justify-content: center;
+  align-items: start;
+  gap: 28px;
+  margin: 60px 0 28px;
+}
+
+.cs-phones img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+  border: 1px solid rgb(var(--ink) / 0.12);
+  box-shadow: 0 30px 60px rgb(0 0 0 / calc(0.5 * var(--shade)));
+}
+
+.cs-caption.is-phones {
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .cs-phones {
+    grid-template-columns: minmax(0, 280px);
+  }
+}
+
+/* A screenshot that leads to its case study */
+.cs-shot {
+  display: block;
+  margin-top: 32px;
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cs-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 16px;
+  border: 1px solid rgb(var(--ink) / 0.12);
+  border-radius: 16px;
+}
+
+.cs-shot:hover span {
+  text-decoration: underline;
+}
+
+.cs-footer-cta p a {
+  color: var(--link, #60a5fa);
+}
+
+/* For screen readers only */
+.cs-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Content Article */
@@ -306,7 +383,7 @@ html, body.case-study-page {
 .cs-section p {
   font-size: 1.1rem;
   line-height: 1.7;
-  color: #d1d1d6;
+  color: var(--text-soft);
   margin-bottom: 20px;
 }
 
@@ -314,7 +391,7 @@ html, body.case-study-page {
 .cs-section ol {
   padding-left: 24px;
   margin-bottom: 24px;
-  color: #d1d1d6;
+  color: var(--text-soft);
 }
 
 .cs-section li {
@@ -324,7 +401,7 @@ html, body.case-study-page {
 }
 
 .cs-highlight-box {
-  background: rgba(255, 255, 255, 0.03);
+  background: rgb(var(--ink) / 0.03);
   border-left: 3px solid var(--text-primary);
   border-radius: 0 16px 16px 0;
   padding: 24px 28px;
@@ -346,8 +423,8 @@ html, body.case-study-page {
 }
 
 .cs-card {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgb(var(--ink) / 0.02);
+  border: 1px solid rgb(var(--ink) / 0.08);
   border-radius: 16px;
   padding: 24px;
 }
@@ -361,11 +438,11 @@ html, body.case-study-page {
   margin-bottom: 12px;
 }
 
-.cs-card h4 {
+.cs-card :is(h3, h4) {
   font-family: var(--font-heading);
   font-size: 1.25rem;
   font-weight: 600;
-  margin-bottom: 10px;
+  margin: 0 0 10px;
   color: var(--text-primary);
 }
 
@@ -378,14 +455,14 @@ html, body.case-study-page {
 
 /* Case Study Footer / Navigation */
 .cs-footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgb(var(--ink) / 0.1);
   padding-top: 60px;
   margin-top: 80px;
 }
 
 .cs-footer-cta {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgb(var(--ink) / 0.03);
+  border: 1px solid rgb(var(--ink) / 0.08);
   border-radius: 24px;
   padding: 48px;
   text-align: center;
@@ -421,7 +498,27 @@ html, body.case-study-page {
 
 .cs-primary-cta:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.15);
+  box-shadow: 0 10px 25px rgb(var(--ink) / 0.15);
+}
+
+.cs-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 52px;
+  margin: 14px auto 0;
+  padding: 0 30px;
+  border: 1px solid rgb(var(--ink) / 0.3);
+  border-radius: 999px;
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.cs-whatsapp:hover {
+  border-color: #ff6a35;
 }
 
 .cs-project-nav {
@@ -431,7 +528,7 @@ html, body.case-study-page {
   gap: 20px;
   flex-wrap: wrap;
   padding: 24px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgb(var(--ink) / 0.06);
 }
 
 .cs-project-nav a {
@@ -475,4 +572,45 @@ html, body.case-study-page {
   .cs-window-bar {
     padding: 10px 14px;
   }
+}
+
+/* Keep the header on one line on phones */
+@media (max-width: 480px) {
+  .cs-logo {
+    padding: 6px 0;
+    font-size: 1.2rem;
+  }
+  .cs-nav-actions {
+    gap: 8px;
+  }
+  .cs-back-btn,
+  .cs-contact-btn {
+    min-height: 42px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  .cs-back-btn svg {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .cs-contact-btn {
+    display: none;
+  }
+}
+.cs-section :is(p, li) a:not([class]) {
+  color: var(--link, #60a5fa);
+}
+
+.cs-section li > a:only-child {
+  display: block;
+  width: fit-content;
+  padding: 6px 0;
+  margin: -6px 0;
+}
+
+:root[data-theme='light'] {
+  --link: #1d5fc4;
 }

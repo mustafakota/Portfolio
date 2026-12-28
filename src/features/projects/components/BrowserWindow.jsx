@@ -1,3 +1,5 @@
+import { shotSet } from '../data/shotSizes'
+
 function LockIcon() {
   return (
     <svg
@@ -17,11 +19,22 @@ function LockIcon() {
   )
 }
 
-export default function BrowserWindow({ windowData, isPrimary = true }) {
+export default function BrowserWindow({ windowData, isPrimary = true, shotId, strand, over }) {
   if (!windowData) return null
+  const sizes = isPrimary ? '(max-width: 900px) 80vw, 620px' : '(max-width: 900px) 60vw, 440px'
 
   return (
-    <div className={isPrimary ? 'mac-window-primary' : 'mac-window-secondary'}>
+    <div
+      className={isPrimary ? 'mac-window-primary' : 'mac-window-secondary'}
+      {...(isPrimary && {
+        'data-strand': 'frame',
+        'data-strand-gap': 7,
+        'data-strand-radius': 16,
+        'data-strand-shape': strand?.shape,
+        'data-strand-tint': strand?.tint,
+        'data-strand-tab': strand?.tab
+      })}
+    >
       {/* macOS Top Bar */}
       <div className={`mac-top-bar ${isPrimary ? 'primary-bar' : 'secondary-bar'}`}>
         <div className={isPrimary ? 'mac-traffic-lights' : 'mac-traffic-lights-sm'}>
@@ -44,11 +57,29 @@ export default function BrowserWindow({ windowData, isPrimary = true }) {
       <div className="mac-viewport">
         <img
           src={windowData.image}
+          srcSet={shotSet(windowData.image)}
+          sizes={sizes}
           alt={windowData.alt || 'Project Interface'}
           loading="lazy"
           decoding="async"
           className="mac-screenshot"
+          data-shot={over?.shown ? undefined : shotId}
+          aria-hidden={over?.shown || undefined}
         />
+        {/* The same screen in another state, wiped in on top */}
+        {over && (
+          <img
+            src={over.image}
+            srcSet={shotSet(over.image)}
+            sizes={sizes}
+            alt={over.alt}
+            loading="lazy"
+            decoding="async"
+            className={`mac-screenshot is-over${over.shown ? ' is-shown' : ''}`}
+            data-shot={over.shown ? shotId : undefined}
+            aria-hidden={!over.shown || undefined}
+          />
+        )}
       </div>
     </div>
   )

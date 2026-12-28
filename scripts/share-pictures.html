@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<!--
+  The pictures people see when a link to the site is shared (public/share/*.jpg, 1200 x 630).
+  Not part of the website. To change one, open this page on the dev server with ?name,
+  for example /scripts/share-pictures.html?unroll, and save it as a 1200 x 630 picture.
+-->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Share pictures</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body { background: #333; font-family: Inter, sans-serif; }
+    .card { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #0d0d0e; color: #f5f5f5; }
+    .card > * { position: absolute; }
+    canvas { inset: 0; width: 1200px; height: 630px; }
+    h2 { left: 64px; top: 64px; width: 540px; font: 600 76px/1.02 'Clash Display'; letter-spacing: -0.015em; z-index: 5; }
+    .by { left: 66px; bottom: 58px; font-size: 28px; line-height: 1.35; font-weight: 500; z-index: 5; }
+    .by b { display: block; font-weight: 600; }
+    .by span { opacity: 0.72; }
+
+    /* ALUXSYSTEM */
+    .screen { border-radius: 14px; background: #fff no-repeat; }
+    #aluxsystem .screen { left: 648px; top: 112px; width: 660px; height: 420px; background-image: url('/shots/aluxsystem-dashboard.webp'); background-size: 1250px; background-position: -205px -66px; }
+
+    /* Diamond Fibre */
+    #diamond-fibre { background: #f1e9db; color: #2a1c14; }
+    .patch { background: center / cover; }
+    #diamond-fibre .screen { left: 706px; top: 134px; width: 420px; height: 362px; border-radius: 6px; background-image: url('/shots/diamond-fibre-home.webp'); background-size: 860px; background-position: -26px -58px; box-shadow: 0 18px 44px rgb(30 10 0 / 0.5); }
+
+    /* Dayora */
+    #dayora h2 { width: 500px; }
+    .says { width: 540px; height: 206px; border-radius: 26px; background: no-repeat; box-shadow: 0 26px 60px rgb(0 0 0 / 0.5); padding: 38px 40px; font-size: 38px; line-height: 1.25; font-weight: 600; font-style: italic; }
+    .says small { display: block; margin-bottom: 12px; font-size: 25px; font-style: normal; opacity: 0.86; }
+    #dayora .is-kind { left: 584px; top: 82px; background: linear-gradient(120deg, #11a3ad, #0b7f8d); }
+    #dayora .is-honest { left: 612px; top: 330px; height: 236px; background: linear-gradient(120deg, #d22a2a, #951616); }
+
+    /* Unroll */
+    .receipt { left: 720px; top: 0; width: 392px; height: 548px; padding: 44px 34px 0; background: #fcfbf7; color: #17171a; box-shadow: 0 20px 60px rgb(0 0 0 / 0.55); font-size: 26px; }
+    .receipt p { display: flex; justify-content: space-between; padding: 9px 0; }
+    .receipt .is-sum { margin-top: 12px; padding: 18px 0; border-top: 2px dashed #9a9a9a; border-bottom: 3px solid #17171a; font-weight: 600; }
+    .receipt .is-year { display: block; padding-top: 20px; }
+    .receipt .is-year b { display: block; font: 600 70px/1.1 'Clash Display'; letter-spacing: -0.02em; }
+    .roll { left: 700px; top: 532px; width: 432px; height: 38px; border-radius: 9px; background: linear-gradient(#fff, #e9e6dd 45%, #a9a69d); box-shadow: 0 12px 24px rgb(0 0 0 / 0.5); z-index: 3; }
+
+    /* WanderEase */
+    #wanderease { background: linear-gradient(120deg, #10262d, #1d4350 55%, #39275c); }
+    .phone { width: 236px; height: 500px; border: 7px solid #0b0b0c; border-radius: 34px; background: top / cover; box-shadow: 0 26px 60px rgb(0 0 0 / 0.5); }
+
+    /* Shoewave */
+    #shoewave .phone { left: 762px; top: -6px; width: 292px; height: 642px; border: 0; border-radius: 0; background: url('/shots/shoewave-home.webp') 50% -14px / 380px; }
+    .leather { top: 0; height: 630px; background: #6b3a20 url('/shots/leather.webp') center / 900px; box-shadow: 0 0 40px 8px rgb(0 0 0 / 0.75); }
+    .leather.is-left { left: 0; width: 762px; background-image: linear-gradient(to left, rgb(255 190 130 / 0.16), transparent 16%, rgb(0 0 0 / 0.5) 70%), url('/shots/leather.webp'); }
+    .leather.is-right { left: 1054px; width: 146px; }
+    .seam { top: 0; height: 630px; border-left: 3px dashed #e2b68a; opacity: 0.75; }
+
+    /* Homepage */
+    /* share-knot.webp is a screenshot of the real 3D opening, with the text hidden */
+    .knot { left: 520px; top: 0; width: 680px; height: 630px; background: url('/scripts/share-knot.webp') center / cover; }
+
+    /* SaaS design */
+    #saas-design .screen { left: 716px; top: 236px; width: 560px; height: 420px; background-image: url('/shots/aluxsystem-analytics.webp'); background-size: 900px; background-position: -148px 0; box-shadow: 0 20px 60px rgb(0 0 0 / 0.6); }
+    .scrap { z-index: 2; box-shadow: 0 14px 34px rgb(0 0 0 / 0.5); font-size: 23px; line-height: 1.4; color: #1c1c20; }
+    .scrap.is-note { left: 640px; top: 44px; width: 216px; padding: 22px; rotate: -7deg; background: #f6e27a; font-family: 'Segoe Print', cursive; }
+    .scrap.is-sheet { left: 846px; top: 26px; width: 190px; rotate: 5deg; background: #fff; border-collapse: collapse; }
+    .scrap.is-sheet td { width: 63px; height: 36px; border: 1px solid #b9c4bd; }
+    .scrap.is-sheet tr:first-child td { background: #1d7a4b; }
+    .scrap.is-chat { left: 1012px; top: 74px; width: 166px; padding: 14px 18px; rotate: -4deg; border-radius: 18px 18px 4px 18px; background: #d6f7c4; }
+
+    /* Website design */
+    #website-design { background: #9d3d1d; }
+    .shop { left: 650px; top: 64px; width: 500px; height: 502px; border-radius: 18px; background: #fbf6ec; box-shadow: 0 26px 64px rgb(40 10 0 / 0.5); color: #2a1c14; }
+    .shop i { position: absolute; top: 17px; width: 13px; height: 13px; border-radius: 50%; background: #d9c9b4; }
+    .shop figure { position: absolute; width: 222px; height: 158px; border-radius: 10px; background: center / cover; }
+    .shop b { position: absolute; left: 119px; top: 414px; width: 262px; height: 58px; border-radius: 29px; background: #2a1c14; color: #fff; font-size: 25px; font-weight: 600; line-height: 58px; text-align: center; }
+
+    /* ERP guide */
+    .late { left: 690px; width: 430px; height: 124px; padding: 24px 28px; border-radius: 14px; background: #fff; color: #17171a; box-shadow: 0 18px 44px rgb(0 0 0 / 0.5); font-size: 25px; }
+    .late b { display: block; font-size: 31px; font-weight: 600; }
+    .late span { color: #c2261f; font-weight: 600; }
+  </style>
+</head>
+
+<body>
+  <section class="card" id="aluxsystem">
+    <h2>Software that never forgets a customer</h2>
+    <p class="by"><b>Mustafa Kota</b><span>ALUXSYSTEM</span></p>
+    <div class="screen"></div>
+    <canvas></canvas>
+  </section>
+
+  <section class="card" id="diamond-fibre">
+    <h2>A bedding factory, sewn into one website</h2>
+    <p class="by"><b>Mustafa Kota</b><span>Diamond Fibre</span></p>
+    <div class="patch" style="left:632px;top:0;width:284px;height:315px;background-image:url('/shots/fabric-razai.webp')"></div>
+    <div class="patch" style="left:916px;top:0;width:284px;height:315px;background-image:url('/shots/fabric-mattress.webp')"></div>
+    <div class="patch" style="left:632px;top:315px;width:284px;height:315px;background-image:url('/shots/fabric-blanket.webp')"></div>
+    <div class="patch" style="left:916px;top:315px;width:284px;height:315px;background-image:url('/shots/fabric-pillow.webp')"></div>
+    <div class="screen"></div>
+    <canvas></canvas>
+  </section>
+
+  <section class="card" id="dayora">
+    <h2>The to-do list that talks back</h2>
+    <p class="by"><b>Mustafa Kota</b><span>Dayora</span></p>
+    <canvas></canvas>
+    <p class="says is-kind"><small>In the evening</small>“You’re doing well. Focus on the next item.”</p>
+    <p class="says is-honest"><small>Late at night</small>“It’s late. You’re pretending to be productive. Go to sleep.”</p>
+  </section>
+
+  <section class="card" id="unroll">
+    <h2>What your subscriptions really cost</h2>
+    <p class="by"><b>Mustafa Kota</b><span>Unroll</span></p>
+    <div class="receipt">
+      <p><span>Netflix</span><span>₹1,669</span></p>
+      <p><span>Spotify</span><span>₹1,252</span></p>
+      <p><span>Adobe</span><span>₹4,592</span></p>
+      <p><span>Amazon Prime</span><span>₹967</span></p>
+      <p class="is-sum"><span>Every month</span><span>₹8,480</span></p>
+      <p class="is-year">In a year<b>₹1,01,757</b></p>
+    </div>
+    <canvas></canvas>
+    <div class="roll"></div>
+  </section>
+
+  <section class="card" id="wanderease">
+    <h2>A whole trip in one app</h2>
+    <p class="by"><b>Mustafa Kota</b><span>WanderEase</span></p>
+    <canvas></canvas>
+    <div class="phone" style="left:500px;top:262px;background-image:url('/shots/wanderease-start.webp')"></div>
+    <div class="phone" style="left:722px;top:150px;background-image:url('/shots/wanderease-home.webp')"></div>
+    <div class="phone" style="left:944px;top:42px;background-image:url('/shots/wanderease-detail.webp')"></div>
+  </section>
+
+  <section class="card" id="shoewave">
+    <div class="phone"></div>
+    <div class="leather is-left"></div>
+    <div class="leather is-right"></div>
+    <div class="seam" style="left:668px"></div>
+    <div class="seam" style="left:1146px"></div>
+    <h2>A shoe shop with room to breathe</h2>
+    <p class="by"><b>Mustafa Kota</b><span>Shoewave</span></p>
+    <canvas></canvas>
+  </section>
+
+  <section class="card" id="home">
+    <h2>I untangle digital products</h2>
+    <p class="by"><b>Mustafa Kota</b><span>Product Designer</span></p>
+    <div class="knot"></div>
+  </section>
+
+  <section class="card" id="saas-design">
+    <h2>Software people can use all day</h2>
+    <p class="by"><b>Mustafa Kota</b><span>SaaS product design</span></p>
+    <p class="scrap is-note">Call back about the windows</p>
+    <table class="scrap is-sheet"><tr><td><td><td><tr><td><td><td><tr><td><td><td><tr><td><td><td></table>
+    <p class="scrap is-chat">Any news on my quote?</p>
+    <div class="screen"></div>
+    <canvas></canvas>
+  </section>
+
+  <section class="card" id="website-design">
+    <h2>Show people what you make</h2>
+    <p class="by"><b>Mustafa Kota</b><span>Website design</span></p>
+    <div class="shop">
+      <i style="left:20px"></i><i style="left:42px"></i><i style="left:64px"></i>
+      <figure style="left:20px;top:50px;background-image:url('/shots/fabric-mattress.webp')"></figure>
+      <figure style="left:258px;top:50px;background-image:url('/shots/fabric-pillow.webp')"></figure>
+      <figure style="left:20px;top:222px;background-image:url('/shots/fabric-razai.webp')"></figure>
+      <figure style="left:258px;top:222px;background-image:url('/shots/fabric-blanket.webp')"></figure>
+      <b>Ask for a price</b>
+    </div>
+    <canvas></canvas>
+  </section>
+
+  <section class="card" id="erp-ux-design">
+    <h2>Start with what people forget</h2>
+    <p class="by"><b>Mustafa Kota</b><span>A guide to ERP design</span></p>
+    <p class="late" style="top:74px"><b>Call Mr Sharma</b><span>Late by 1 day</span></p>
+    <p class="late" style="top:253px"><b>Call Mrs Iyer</b><span>Late by 2 days</span></p>
+    <p class="late" style="top:432px"><b>Call Mr Khan</b><span>Late by 4 days</span></p>
+    <canvas></canvas>
+  </section>
+
+  <script type="module">
+    const only = location.search.slice(1)
+    if (only) document.querySelectorAll('.card').forEach((card) => card.id !== only && card.remove())
+
+    const on = (id, draw) => {
+      const canvas = document.querySelector(`#${id} canvas`)
+      if (!canvas) return
+      canvas.width = 2400
+      canvas.height = 1260
+      const ctx = canvas.getContext('2d')
+      ctx.scale(2, 2)
+      ctx.lineCap = ctx.lineJoin = 'round'
+      draw(ctx)
+    }
+
+    /** The chrome strand: shadow, dark edge, body, then a bright line along the top. */
+    const strand = (ctx, path, width = 11, [edge, body, shine] = ['#33343a', '#85878f', '#ffffff']) => {
+      const line = (colour, w, shift, blur = 0) => {
+        ctx.save()
+        ctx.translate(shift, shift)
+        ctx.filter = blur ? `blur(${blur}px)` : 'none'
+        ctx.strokeStyle = colour
+        ctx.lineWidth = w
+        ctx.stroke(path)
+        ctx.restore()
+      }
+      line('rgb(0 0 0 / 0.55)', width, 7, 6)
+      line(edge, width, 0)
+      line(body, width * 0.72, -width * 0.06)
+      line(shine, width * 0.26, -width * 0.16)
+    }
+    const tab = (ctx, x, y, angle = 0, size = 28) => {
+      ctx.save()
+      ctx.translate(x, y)
+      ctx.rotate(angle)
+      const shade = ctx.createLinearGradient(0, -size / 2, 0, size / 2)
+      shade.addColorStop(0, '#ff9a6b')
+      shade.addColorStop(0.45, '#ff6a35')
+      shade.addColorStop(1, '#c23f10')
+      ctx.fillStyle = shade
+      ctx.shadowColor = 'rgb(0 0 0 / 0.5)'
+      ctx.shadowBlur = 12
+      ctx.shadowOffsetY = 4
+      ctx.beginPath()
+      ctx.roundRect(-size * 0.62, -size / 2, size * 1.24, size, 6)
+      ctx.fill()
+      ctx.restore()
+    }
+
+    on('aluxsystem', (ctx) => {
+      const frame = new Path2D('M1230 92 H662 a30 30 0 0 0 -30 30 V522 a30 30 0 0 0 30 30 H1230')
+      strand(ctx, frame, 13)
+      tab(ctx, 800, 92, 0, 32)
+    })
+
+    on('diamond-fibre', (ctx) => {
+      const stitch = (x1, y1, x2, y2) => {
+        const length = Math.hypot(x2 - x1, y2 - y1)
+        const [ux, uy] = [(x2 - x1) / length, (y2 - y1) / length]
+        for (let d = 8; d + 20 < length; d += 33) {
+          const path = new Path2D()
+          path.moveTo(x1 + ux * d, y1 + uy * d)
+          path.lineTo(x1 + ux * (d + 20), y1 + uy * (d + 20))
+          for (const [colour, w, shift] of [['rgb(0 0 0 / 0.55)', 9, 2], ['#f3d3ac', 7, 0], ['#fff8ec', 2.5, -1]]) {
+            ctx.save()
+            ctx.translate(shift, shift)
+            ctx.strokeStyle = colour
+            ctx.lineWidth = w
+            ctx.stroke(path)
+            ctx.restore()
+          }
+        }
+      }
+      stitch(916, 0, 916, 120)
+      stitch(916, 510, 916, 630)
+      stitch(632, 315, 694, 315)
+      stitch(1138, 315, 1200, 315)
+      stitch(646, 0, 646, 630)
+      const [l, t, r, b] = [692, 120, 1140, 510]
+      stitch(l, t, r, t)
+      stitch(r, t, r, b)
+      stitch(r, b, l, b)
+      stitch(l, b, l, t)
+    })
+
+    on('dayora', (ctx) => {
+      // Calm on the way in, then jumpy: the same line the story uses
+      ctx.translate(-40, 0)
+      const calm = new Path2D('M20 452 C80 452 110 430 170 452 S270 474 330 452 S430 430 500 452 S600 470 660 452')
+      const jumpy = new Path2D('M560 452 L604 452 L622 400 L648 500 L668 452')
+      strand(ctx, calm, 11, ['#0c5a63', '#25b3bd', '#d8ffff'])
+      strand(ctx, jumpy, 11, ['#6d1010', '#d83a34', '#ffd9d2'])
+      tab(ctx, 556, 452, 0, 28)
+    })
+
+    on('unroll', (ctx) => {
+      strand(ctx, new Path2D('M560 551 H1230'), 13)
+      tab(ctx, 640, 551, 0, 32)
+    })
+
+    on('wanderease', (ctx) => {
+      strand(ctx, new Path2D('M-20 420 C120 340 260 560 420 470 S560 180 690 190 S820 60 930 80 S1100 -10 1230 20'), 11)
+      tab(ctx, 640, 200, -0.35, 30)
+    })
+
+    on('shoewave', (ctx) => {
+      const [left, right] = [716, 1100]
+      const rows = [588, 461, 334, 207, 80]
+      const lace = (...points) => {
+        const path = new Path2D()
+        points.forEach((p, i) => (i ? path.lineTo(...p) : path.moveTo(...p)))
+        strand(ctx, path, 12)
+      }
+      for (const y of rows) {
+        for (const x of [left, right]) {
+          ctx.fillStyle = '#d2a566'
+          ctx.beginPath()
+          ctx.arc(x, y, 17, 0, 7)
+          ctx.fill()
+          ctx.fillStyle = '#1b0e08'
+          ctx.beginPath()
+          ctx.arc(x, y, 9, 0, 7)
+          ctx.fill()
+        }
+      }
+      lace([left, rows[0]], [right, rows[0]])
+      // Undone from here up: two loose ends
+      strand(ctx, new Path2D(`M${left} ${rows[0]} C780 540 850 520 896 556`), 12)
+      strand(ctx, new Path2D(`M${right} ${rows[0]} C1040 520 980 505 936 540`), 12)
+      tab(ctx, 899, 559, 0.7, 26)
+      tab(ctx, 932, 543, -0.7, 26)
+    })
+
+    on('saas-design', (ctx) => {
+      // Loose through the notes, then straight round the screen
+      strand(ctx, new Path2D('M600 -20 C590 120 640 214 720 200 S800 60 850 50 S880 196 960 186 S1020 40 1090 52 S1160 120 1230 60'), 10)
+      strand(ctx, new Path2D('M1230 220 H730 a30 30 0 0 0 -30 30 V660'), 13)
+      tab(ctx, 860, 220, 0, 32)
+    })
+
+    on('website-design', (ctx) => {
+      // The same line that wraps the contact button on the homepage
+      strand(ctx, new Path2D('M440 650 C450 560 510 507 610 507 H757 M797 467 H1003 a40 40 0 0 1 0 80 H797 a40 40 0 0 1 0 -80'), 11)
+      tab(ctx, 722, 507, 0, 28)
+    })
+
+    on('erp-ux-design', (ctx) => {
+      // One line that picks up every late call
+      strand(ctx, new Path2D('M1230 40 C1190 136 1150 136 1080 136 M1080 136 C1190 136 1190 315 1080 315 C1190 315 1190 494 1080 494 C1170 494 1180 580 1230 610'), 11)
+      for (const y of [136, 315, 494]) tab(ctx, 1080, y, 0, 28)
+    })
+
+    await Promise.all(['600 76px "Clash Display"', '500 28px Inter', '600 28px Inter'].map((font) => document.fonts.load(font)))
+    document.documentElement.dataset.ready = ''
+  </script>
+</body>
+
+</html>

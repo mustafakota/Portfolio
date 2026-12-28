@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WanderEase: Travel App UI Case Study | Mustafa Kota</title>
+  <meta name="description"
+    content="UI design case study on WanderEase, a travel app concept that keeps trip planning, itineraries and bookings in one place. Designed in Figma." />
+  <link rel="canonical" href="https://www.mustafakota.site/work/wanderease/" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="Mustafa Kota" />
+  <meta name="theme-color" content="#0d0d0e" />
+  <!-- The visitor's theme, set before anything is drawn. Dark unless they chose light. -->
+  <script>
+    try { if (localStorage.getItem('theme') === 'light') { document.documentElement.dataset.theme = 'light'; document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#f0f0f2') } } catch { /* storage blocked: stay dark */ }
+  </script>
+
+  <!-- Favicon References -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Mustafa Kota" />
+  <meta property="og:title" content="WanderEase, a whole trip in one app" />
+  <meta property="og:description"
+    content="A travel app concept that keeps plans, itineraries and bookings in one place." />
+  <meta property="og:url" content="https://www.mustafakota.site/work/wanderease/" />
+  <meta property="og:image" content="https://www.mustafakota.site/share/wanderease.jpg" />
+  <meta property="og:image:secure_url" content="https://www.mustafakota.site/share/wanderease.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A whole trip in one app: three WanderEase screens joined by one route" />
+
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="WanderEase, a whole trip in one app" />
+  <meta name="twitter:description"
+    content="A travel app concept that keeps plans, itineraries and bookings in one place." />
+  <meta name="twitter:image" content="https://www.mustafakota.site/share/wanderease.jpg" />
+
+  <!-- Inter & Clash Display Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="dns-prefetch" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet">
+
+  <!-- Case Study Stylesheet -->
+  <link rel="stylesheet" href="/src/styles/case-study.css" />
+  <link rel="stylesheet" href="/src/styles/story.css" />
+  <script type="module" src="/src/story/wanderease.js"></script>
+
+  <!-- Structured Data: Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.mustafakota.site/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Selected Works",
+            "item": "https://www.mustafakota.site/#projects"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "WanderEase Case Study",
+            "item": "https://www.mustafakota.site/work/wanderease/"
+          }
+        ]
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.mustafakota.site/work/wanderease/#article",
+        "headline": "WanderEase: Travel App UI Case Study",
+        "description": "UI design case study on WanderEase, a travel app concept that keeps trip planning, itineraries and bookings in one place. Designed in Figma.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.mustafakota.site/#person",
+          "name": "Mustafa Kota",
+          "url": "https://www.mustafakota.site/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Mustafa Kota",
+          "url": "https://www.mustafakota.site/"
+        },
+        "mainEntityOfPage": "https://www.mustafakota.site/work/wanderease/",
+        "image": "https://www.mustafakota.site/share/wanderease.jpg",
+        "keywords": ["Travel App Design", "Mobile UI Design", "UI/UX Case Study", "Figma Prototype"]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0PCWCNNVTW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-0PCWCNNVTW');
+  </script>
+</head>
+
+<body class="case-study-page is-story" id="top">
+  <!-- Top Navigation Header -->
+  <header class="cs-header">
+    <a href="/" class="cs-logo" aria-label="Mustafa Kota Homepage">Mustafa.</a>
+    <div class="cs-nav-actions">
+      <a href="/#projects" class="cs-back-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        Back to Portfolio
+      </a>
+      <a href="mailto:mustafakota88@gmail.com?subject=WanderEase%20Inquiry" class="cs-contact-btn">Get in Touch</a>
+    </div>
+  </header>
+
+  <!-- Breadcrumbs -->
+  <nav class="cs-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="sep">/</span>
+    <a href="/#projects">Selected Works</a>
+    <span class="sep">/</span>
+    <span class="current">WanderEase</span>
+  </nav>
+
+  <main>
+    <header class="story-top">
+      <h1>WanderEase: a whole trip in one app</h1>
+      <p>Planning a trip gets messy when flights, hotels and daily plans sit in different apps. This concept keeps them together.</p>
+      <dl class="story-facts">
+        <div><dt>My role</dt><dd>Mobile app design</dd></div>
+        <div><dt>Type</dt><dd>Travel app concept</dd></div>
+        <div><dt>Tools</dt><dd>Figma, with animation</dd></div>
+        <div><dt>Prototype</dt><dd><a href="https://www.figma.com/proto/Esz9kpsSWsSqbytzpI0mmo/WanderEase?node-id=6-61&amp;p=f&amp;viewport=533%2C216%2C0.08&amp;t=5N9HtGRcRvd0EIF7-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=3%3A14&amp;page-id=0%3A1" target="_blank" rel="noopener noreferrer">Open in Figma</a></dd></div>
+      </dl>
+    </header>
+
+    <section class="scene" aria-label="From hello to booking">
+      <div class="scene-stage">
+        <canvas aria-hidden="true"></canvas>
+        <div class="scene-lines">
+          <p class="scene-line">Every trip starts somewhere.</p>
+          <p class="scene-line">Then you look around.</p>
+          <p class="scene-line">And then you book it.</p>
+        </div>
+        <div class="trip">
+          <img src="/shots/wanderease-start.webp" width="440" height="956" alt="WanderEase welcome screen with a mountain illustration and a single button" />
+          <img src="/shots/wanderease-home.webp" width="400" height="869" alt="WanderEase home screen with shortcuts for flights, hotels, holidays and offers" />
+          <img src="/shots/wanderease-detail.webp" width="440" height="956" alt="WanderEase hotel page for St. Regis Bora Bora with photos, rating, price and a Book Now button" />
+        </div>
+      </div>
+    </section>
+
+    <section class="story-part proto" style="--screen: #ffffff">
+      <div>
+        <h2>Take the trip yourself</h2>
+        <p>These are the real screens. Tap where the ring is.</p>
+        <p class="proto-says" aria-live="polite"></p>
+        <p class="story-note">A short version made for this page.</p>
+      </div>
+      <div class="proto-phone">
+        <div class="proto-screen" data-says="One greeting and one button. There’s only one thing to do, so nobody has to stop and think.">
+          <img src="/shots/wanderease-start.webp" width="440" height="956" alt="Welcome screen" loading="lazy" />
+          <button type="button" class="is-next" data-go="1" aria-label="Start" style="left: 42.5%; top: 66.9%; width: 14.5%; height: 7.1%"></button>
+        </div>
+        <div class="proto-screen" data-says="Bora Bora looks nice. Tap it.">
+          <img src="/shots/wanderease-home.webp" width="400" height="869" alt="Home screen" loading="lazy" />
+          <button type="button" class="is-next" data-go="2" aria-label="Open Bora Bora" style="left: 3.0%; top: 62.7%; width: 94.0%; height: 27.2%"></button>
+        </div>
+        <div class="proto-screen" data-says="The price and the button sit side by side, so you know the cost before you tap.">
+          <img src="/shots/wanderease-detail.webp" width="440" height="956" alt="Hotel page" loading="lazy" />
+          <button type="button" class="is-next" data-says="That’s it: three taps from hello to Book Now. This copy stops here." aria-label="Book now" style="left: 40.2%; top: 91.5%; width: 55.5%; height: 7.4%"></button><button type="button" data-go="1" aria-label="Back to home" style="left: 1.4%; top: 2.7%; width: 10.0%; height: 5.2%"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-part">
+      <h2>Two ways in</h2>
+      <p>Some people know exactly what they need. Others just want to dream a little. The home screen has a door for both.</p>
+      <div class="tour is-phone" style="--ratio: 400 / 869">
+        <ul class="tour-list">
+          <li>
+            <button type="button" data-area="18 187 364 107" aria-pressed="true">
+              <strong>You know what you want</strong>
+              Flight, Hotel, Holiday and Offers are right at the top.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="14 325 216 60" aria-pressed="false">
+              <strong>You have a place in mind</strong>
+              Search for it directly.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="16 394 368 142" aria-pressed="false">
+              <strong>You’re still deciding</strong>
+              Popular places as small round pictures, quick to look through.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="12 545 376 236" aria-pressed="false">
+              <strong>You just want ideas</strong>
+              One big photo at a time, with a short story about the place.
+            </button>
+          </li>
+        </ul>
+        <div class="tour-view">
+          <img src="/shots/wanderease-home.webp" width="400" height="869" alt="WanderEase home screen" loading="lazy" />
+          <span class="tour-frame" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-part">
+      <h2>Photos first, price in sight</h2>
+      <p>People choose a place by how it looks. So the picture leads, and the words stay short.</p>
+      <div class="tour is-phone" style="--ratio: 440 / 956">
+        <ul class="tour-list">
+          <li>
+            <button type="button" data-area="10 10 420 460" aria-pressed="true">
+              <strong>Half the screen is the view</strong>
+              You feel the place before you read about it.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="10 492 422 78" aria-pressed="false">
+              <strong>Is it any good?</strong>
+              The rating sits right beside the name.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="14 872 412 76" aria-pressed="false">
+              <strong>Price beside the button</strong>
+              No surprise after the tap.
+            </button>
+          </li>
+        </ul>
+        <div class="tour-view">
+          <img src="/shots/wanderease-detail.webp" width="440" height="956" alt="WanderEase hotel page" loading="lazy" />
+          <span class="tour-frame" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-part is-end">
+      <h2>What I learned</h2>
+      <p>A big task feels small when each screen asks for only one thing.</p>
+      <a href="https://www.figma.com/proto/Esz9kpsSWsSqbytzpI0mmo/WanderEase?node-id=6-61&amp;p=f&amp;viewport=533%2C216%2C0.08&amp;t=5N9HtGRcRvd0EIF7-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=3%3A14&amp;page-id=0%3A1" target="_blank" rel="noopener noreferrer" class="cs-primary-cta">Open the Figma prototype ↗</a>
+    </section>
+
+    <div class="cs-main">
+    <!-- Case Study Footer & Action Navigation -->
+    <footer class="cs-footer">
+      <div class="cs-footer-cta">
+        <h3>Planning a travel or booking app?</h3>
+        <p>Tell me what you have in mind and we can work out the screens together. <a href="/services/saas-design/">See how I design products</a>.</p>
+        <a href="mailto:mustafakota88@gmail.com?subject=App%20Design%20Inquiry" class="cs-primary-cta">
+          Let's Work Together
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <!--whatsapp: Hi Mustafa, I saw your WanderEase project. I have an app idea.-->
+      </div>
+
+      <nav class="cs-project-nav" aria-label="Project Navigation">
+        <a href="/work/unroll/">
+          ← Previous Case Study
+          <strong>Unroll Subscription Tracker</strong>
+        </a>
+        <a href="/work/shoewave/" style="text-align: right;">
+          Next Case Study →
+          <strong>Shoewave Shopping App</strong>
+        </a>
+      </nav>
+    </footer>
+    </div>
+  </main>
+
+  <!--footer-->
+</body>
+
+</html>

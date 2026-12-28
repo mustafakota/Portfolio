@@ -4,13 +4,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Diamond Fibre Case Study — Bedding Brand Website Design &amp; Development | Mustafa Kota</title>
+  <title>Diamond Fibre: Factory Website Case Study | Mustafa Kota</title>
   <meta name="description"
-    content="Case study on brand website design and frontend development for Diamond Fibre, a bedding and mattress manufacturer in Ratlam, India. Bridging retail discovery and B2B wholesale supply." />
+    content="Website design and development for Diamond Fibre, a bedding and mattress manufacturer in Ratlam, India, made for retail customers and wholesale buyers." />
   <link rel="canonical" href="https://www.mustafakota.site/work/diamond-fibre/" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="author" content="Mustafa Kota" />
   <meta name="theme-color" content="#0d0d0e" />
+  <!-- The visitor's theme, set before anything is drawn. Dark unless they chose light. -->
+  <script>
+    try { if (localStorage.getItem('theme') === 'light') { document.documentElement.dataset.theme = 'light'; document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#f0f0f2') } } catch { /* storage blocked: stay dark */ }
+  </script>
 
   <!-- Favicon References -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -24,21 +28,23 @@
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Mustafa Kota" />
-  <meta property="og:title" content="Diamond Fibre Case Study — Brand Website Design &amp; Development" />
+  <meta property="og:title" content="Diamond Fibre, a website for a bedding factory" />
   <meta property="og:description"
-    content="Brand website design and development for Diamond Fibre, showcasing authentic mattress craftsmanship and streamlined inquiry paths for retail and B2B buyers." />
+    content="How I designed and built one website for both shoppers and wholesale buyers." />
   <meta property="og:url" content="https://www.mustafakota.site/work/diamond-fibre/" />
-  <meta property="og:image" content="https://www.mustafakota.site/diamond-fibre-main.png" />
-  <meta property="og:image:secure_url" content="https://www.mustafakota.site/diamond-fibre-main.png" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:alt" content="Diamond Fibre Homepage and Bedding Catalog Interface" />
+  <meta property="og:image" content="https://www.mustafakota.site/share/diamond-fibre.jpg" />
+  <meta property="og:image:secure_url" content="https://www.mustafakota.site/share/diamond-fibre.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A bedding factory, sewn into one website: the Diamond Fibre site stitched onto four of its fabrics" />
 
   <!-- Twitter / X Cards -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Diamond Fibre Case Study — Website Design &amp; Dev | Mustafa Kota" />
+  <meta name="twitter:title" content="Diamond Fibre, a website for a bedding factory" />
   <meta name="twitter:description"
-    content="Brand website design and development for a family-owned mattress and bedding manufacturer in Ratlam, India." />
-  <meta name="twitter:image" content="https://www.mustafakota.site/diamond-fibre-main.png" />
+    content="How I designed and built one website for both shoppers and wholesale buyers." />
+  <meta name="twitter:image" content="https://www.mustafakota.site/share/diamond-fibre.jpg" />
 
   <!-- Inter & Clash Display Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,6 +56,8 @@
 
   <!-- Case Study Stylesheet -->
   <link rel="stylesheet" href="/src/styles/case-study.css" />
+  <link rel="stylesheet" href="/src/styles/story.css" />
+  <script type="module" src="/src/story/diamondFibre.js"></script>
 
   <!-- Structured Data: Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -82,10 +90,11 @@
       {
         "@type": "Article",
         "@id": "https://www.mustafakota.site/work/diamond-fibre/#article",
-        "headline": "Diamond Fibre Case Study — Brand Website Design & Development",
-        "description": "Design and development case study for Diamond Fibre, a bedding manufacturer in Ratlam, MP.",
+        "headline": "Diamond Fibre: Factory Website Case Study",
+        "description": "Website design and development for Diamond Fibre, a bedding and mattress manufacturer in Ratlam, India, made for retail customers and wholesale buyers.",
         "author": {
           "@type": "Person",
+          "@id": "https://www.mustafakota.site/#person",
           "name": "Mustafa Kota",
           "url": "https://www.mustafakota.site/"
         },
@@ -95,8 +104,9 @@
           "url": "https://www.mustafakota.site/"
         },
         "mainEntityOfPage": "https://www.mustafakota.site/work/diamond-fibre/",
-        "image": "https://www.mustafakota.site/diamond-fibre-main.png",
+        "image": "https://www.mustafakota.site/share/diamond-fibre.jpg",
         "datePublished": "2026-05-15",
+        "dateModified": "2026-12-28",
         "keywords": ["Brand Website Design", "Frontend Development", "Product Catalog UI", "B2B and Retail", "Bedding Manufacturer"]
       }
     ]
@@ -113,7 +123,7 @@
   </script>
 </head>
 
-<body class="case-study-page">
+<body class="case-study-page is-story" id="top">
   <!-- Top Navigation Header -->
   <header class="cs-header">
     <a href="/" class="cs-logo" aria-label="Mustafa Kota Homepage">Mustafa.</a>
@@ -135,158 +145,159 @@
     <span class="current">Diamond Fibre</span>
   </nav>
 
-  <!-- Main Article Container -->
-  <main class="cs-main">
-    <!-- Hero Header -->
-    <header class="cs-hero">
-      <span class="cs-badge">Brand Website • UI/UX Design &amp; Web Development</span>
-      <h1 class="cs-title">Diamond Fibre — Bedding &amp; Mattress Manufacturer Digital Experience</h1>
-      <p class="cs-lead">
-        Brand website design and development for a family-owned bedding and mattress manufacturer, bridging retail product discovery with direct B2B wholesale supply.
-      </p>
-
-      <!-- Metadata Grid -->
-      <div class="cs-meta-grid">
-        <div class="cs-meta-item">
-          <h4>My Role</h4>
-          <p>Brand Website Design &amp; Frontend Development</p>
-        </div>
-        <div class="cs-meta-item">
-          <h4>Client</h4>
-          <p>Diamond Fibre (Ratlam, Madhya Pradesh)</p>
-        </div>
-        <div class="cs-meta-item">
-          <h4>Scope</h4>
-          <p>UI/UX Design, Product Architecture, Development</p>
-        </div>
-        <div class="cs-meta-item">
-          <h4>Live Production Site</h4>
-          <a href="https://diamondfibre.shop" target="_blank" rel="noopener noreferrer">diamondfibre.shop ↗</a>
-        </div>
-      </div>
+  <main>
+    <header class="story-top">
+      <h1>Diamond Fibre: a bedding factory, sewn into one website</h1>
+      <p>A family in Ratlam makes mattresses, pillows, quilts and blankets. People nearby knew them, but online there was nothing to find. I designed and built their website.</p>
+      <dl class="story-facts">
+        <div><dt>My role</dt><dd>Design and front-end development</dd></div>
+        <div><dt>Client</dt><dd>Diamond Fibre, Ratlam</dd></div>
+        <div><dt>What I made</dt><dd>Brand website and product catalogue</dd></div>
+        <div><dt>Live site</dt><dd><a href="https://diamondfibre.shop" target="_blank" rel="noopener noreferrer">diamondfibre.shop</a></dd></div>
+      </dl>
     </header>
 
-    <!-- Primary macOS Window Preview -->
-    <div class="cs-window">
-      <div class="cs-window-bar">
-        <div class="cs-dots">
-          <span class="cs-dot red"></span>
-          <span class="cs-dot yellow"></span>
-          <span class="cs-dot green"></span>
+    <section class="scene" aria-label="Four products, one website">
+      <div class="scene-stage">
+        <div class="scene-lines">
+          <p class="scene-line">Four products. Nowhere to see them.</p>
+          <p class="scene-line">So I sewed them together.</p>
+          <p class="scene-line">One website for all of it.</p>
         </div>
-        <div class="cs-pill">https://diamondfibre.shop — Homepage &amp; Hero Experience</div>
+        <div class="quilt">
+          <p class="quilt-bar" aria-hidden="true"><i></i><i></i><i></i><span>diamondfibre.shop</span></p>
+          <figure class="patch"><img src="/shots/fabric-mattress.webp" width="400" height="300" alt="Red patterned cotton mattress" /><figcaption>Mattresses</figcaption></figure>
+          <figure class="patch"><img src="/shots/fabric-pillow.webp" width="278" height="230" alt="Pillow with a printed flower pattern" /><figcaption>Pillows</figcaption></figure>
+          <figure class="patch"><img src="/shots/fabric-razai.webp" width="278" height="230" alt="Green and brown patchwork quilt" /><figcaption>Razais</figcaption></figure>
+          <figure class="patch"><img src="/shots/fabric-blanket.webp" width="278" height="230" alt="Pink mink blanket with a flower border" /><figcaption>Blankets</figcaption></figure>
+        </div>
+        <canvas aria-hidden="true"></canvas>
+        <p class="story-note">The fabrics are photos from the real site.</p>
       </div>
-      <img src="/diamond-fibre-main.png" alt="Diamond Fibre homepage interface showcasing mattress craftsmanship, factory story, and product categories" loading="eager" />
-    </div>
-    <p class="cs-caption">Fig 2.1 — Diamond Fibre brand storefront highlighting genuine factory craftsmanship and core bedding collections.</p>
+    </section>
 
-    <!-- Deep Dive Article Content -->
-    <article class="cs-article">
-      <!-- Section 1 -->
-      <section class="cs-section">
-        <h2>01. Brand Background &amp; Manufacturing Heritage</h2>
-        <p>
-          Diamond Fibre is an established family-owned bedding manufacturer operating out of Ratlam, Madhya Pradesh. For decades, the business built a reputable regional trade manufacturing four core categories: pure cotton gaddas (traditional Indian mattresses), boxed-edge orthopedic mattresses, virgin microfiber pillows, and heavy winter razais (quilts) and mink blankets.
-        </p>
-        <p>
-          While the factory had strong production capacity and longstanding regional wholesale trust, their digital presence was nonexistent. Commercial resellers, boutique hotels, and retail shoppers in nearby districts had no central place to view product specifications, inspect mattress layer constructions, or initiate direct bulk inquiries.
-        </p>
-      </section>
+    <section class="story-part">
+      <h2>Two people, one front door</h2>
+      <p>Someone buying one mattress and someone buying fifty want very different things. The site had to help both without confusing either.</p>
+      <ul class="story-problems">
+        <li><strong>Buying for home</strong>They want to see the fabric, know the size, and trust that it’s well made.</li>
+        <li><strong>Buying for a hotel or shop</strong>They want bulk prices and a real person to talk to, so wholesale has its own page in the menu.</li>
+      </ul>
+    </section>
 
-      <!-- Section 2 -->
-      <section class="cs-section">
-        <h2>02. The Design &amp; Business Objectives</h2>
-        <p>
-          The primary challenge was designing a digital experience that solved two distinct visitor intents without confusing either:
-        </p>
-        <div class="cs-workflow-grid">
-          <div class="cs-card">
-            <div class="cs-card-num">AUDIENCE 01</div>
-            <h4>Retail Bedding Shoppers</h4>
-            <p>Homeowners seeking authentic cotton mattresses, customized bed sizes, and transparent material quality without middleman markups.</p>
-          </div>
-          <div class="cs-card">
-            <div class="cs-card-num">AUDIENCE 02</div>
-            <h4>B2B Wholesale &amp; Hospitality</h4>
-            <p>Hotels, regional furniture showrooms, and institutional buyers requiring bulk volume pricing, custom branding, and reliable production timelines.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 3: Supporting Screenshot 1 -->
-      <div class="cs-window">
-        <div class="cs-window-bar">
-          <div class="cs-dots">
-            <span class="cs-dot red"></span>
-            <span class="cs-dot yellow"></span>
-            <span class="cs-dot green"></span>
-          </div>
-          <div class="cs-pill">Diamond Fibre — Factory Craftsmanship &amp; Story</div>
-        </div>
-        <img src="/diamond-fibre-craft.png" alt="Diamond Fibre craftsmanship showcase highlighting cotton ginning, hand-tufting, and layered comfort" loading="lazy" />
-      </div>
-      <p class="cs-caption">Fig 2.2 — Craftsmanship narrative communicating factory-direct cotton processing and stitching quality.</p>
-
-      <!-- Section 4 -->
-      <section class="cs-section">
-        <h2>03. Information Architecture &amp; Product Categorization</h2>
-        <p>
-          Rather than building a complex, high-friction e-commerce cart that would detach users from personal customer consultation, I structured the site around a rich, interactive catalog:
-        </p>
-        <ul>
-          <li><strong>Pure Cotton Gaddas:</strong> Highlighting virgin cotton batting, traditional tufting techniques, and customizable dimensions for standard bed sizes.</li>
-          <li><strong>Boxed-Edge Mattresses:</strong> Visualizing layered multi-density foam and pocket-spring cores tailored for orthopedic spinal alignment.</li>
-          <li><strong>Fiber Pillows:</strong> Showcasing hypoallergenic microfiber fillings, breathable cotton casings, and pack-size options.</li>
-          <li><strong>Winter Razais &amp; Blankets:</strong> Thermal quilt warmth ratings, hand-stitched borders, and luxury mink blankets for seasonal hospitality demands.</li>
+    <section class="story-part">
+      <h2>Say it the way customers say it</h2>
+      <p>The first screen has to answer three things quickly: what they make, where they make it, and how to reach them.</p>
+      <div class="tour">
+        <ul class="tour-list">
+          <li>
+            <button type="button" data-area="98 150 560 306" aria-pressed="true">
+              <strong>The headline is the answer</strong>
+              What they make, and where. No slogan to work out.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="817 278 497 358" aria-pressed="false">
+              <strong>Real photos only</strong>
+              These are their own products, not stock pictures.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="1070 27 117 34" aria-pressed="false">
+              <strong>English or Hindi</strong>
+              Anyone can switch language from the top of the page.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="324 624 225 50" aria-pressed="false">
+              <strong>WhatsApp, not a cart</strong>
+              Bedding here is sold by talking, so the button starts a chat.
+            </button>
+          </li>
         </ul>
-      </section>
-
-      <!-- Section 5: Supporting Screenshot 2 -->
-      <div class="cs-window">
-        <div class="cs-window-bar">
-          <div class="cs-dots">
-            <span class="cs-dot red"></span>
-            <span class="cs-dot yellow"></span>
-            <span class="cs-dot green"></span>
-          </div>
-          <div class="cs-pill">Diamond Fibre — Product Range &amp; Specifications</div>
+        <div class="tour-view">
+          <img src="/shots/diamond-fibre-home.webp" width="1422" height="804" alt="The Diamond Fibre homepage with a large headline, product photos and WhatsApp buttons" loading="lazy" />
+          <span class="tour-frame" aria-hidden="true"></span>
         </div>
-        <img src="/diamond-fibre-products.png" alt="Diamond Fibre product category catalog displaying mattresses, gaddas, and bedding specifications" loading="lazy" />
       </div>
-      <p class="cs-caption">Fig 2.3 — Product catalog view detailing dimensions, materials, and direct inquiry actions.</p>
+    </section>
 
-      <!-- Section 6 -->
-      <section class="cs-section">
-        <h2>04. Frontend Development &amp; Mobile-First Execution</h2>
-        <p>
-          A large percentage of prospective wholesale buyers and retail customers access the web via mobile devices in regional network conditions. I built the site using lightweight semantic HTML, responsive CSS, and performant asset loading:
-        </p>
-        <ul>
-          <li><strong>Zero Stock Photo Artifice:</strong> Used authentic photographs captured at the Ratlam production facility, reinforcing local manufacturer authenticity.</li>
-          <li><strong>Direct WhatsApp &amp; Call Inquiries:</strong> Sticky, non-intrusive quick-action buttons allowing immediate consultation with the factory sales desk.</li>
-          <li><strong>High Performance:</strong> Optimized image payloads ensuring sub-second visual rendering on 4G networks across Tier-2 and Tier-3 cities.</li>
+    <section class="story-part">
+      <h2>Pick a size</h2>
+      <p>The site lists three standard mattress sizes. Press one to see how they compare.</p>
+      <div class="sizes" hidden>
+        <div>
+          <div class="story-choice" role="group" aria-label="Mattress size">
+            <button type="button" aria-pressed="true" data-wide="3" data-says="3 feet wide. A single bed, for one person.">3 × 6 ft</button>
+            <button type="button" aria-pressed="false" data-wide="4" data-says="4 feet wide. One person, with room to turn.">4 × 6 ft</button>
+            <button type="button" aria-pressed="false" data-wide="6" data-says="6 feet wide. A double bed, for two people.">6 × 6 ft</button>
+          </div>
+          <p class="sizes-says" aria-live="polite">3 feet wide. A single bed, for one person.</p>
+        </div>
+        <div class="bed" aria-hidden="true"><span></span><span></span></div>
+      </div>
+      <p class="story-note" style="margin-top: 28px;">Drawn to scale for this page. It isn’t part of the real site.</p>
+    </section>
+
+    <section class="story-part">
+      <h2>Four shelves, not a hundred pages</h2>
+      <p>Everything they make fits into four groups, so you always know where to look.</p>
+      <div class="tour">
+        <ul class="tour-list">
+          <li>
+            <button type="button" data-area="539 392 334 250" aria-pressed="true">
+              <strong>The fabric comes first</strong>
+              A big photo of the real pattern, because that’s what people choose by.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="139 200 535 26" aria-pressed="false">
+              <strong>Sizes in plain sight</strong>
+              Standard mattress sizes sit right next to the product.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="1070 121 203 104" aria-pressed="false">
+              <strong>Ask from any product</strong>
+              Every group has its own way to see more or start a chat.
+            </button>
+          </li>
         </ul>
-        <p>
-          The production website is accessible live at <a href="https://diamondfibre.shop" target="_blank" rel="noopener noreferrer" style="color: #60a5fa; font-weight: 600;">diamondfibre.shop</a>.
-        </p>
-      </section>
-    </article>
+        <div class="tour-view">
+          <img src="/shots/diamond-fibre-craft.webp" width="1422" height="804" alt="Diamond Fibre product cards for pillows, razais and blankets, with sizes and enquiry buttons" loading="lazy" />
+          <span class="tour-frame" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
 
+    <section class="story-part">
+      <h2>Built for a phone on mobile data</h2>
+      <p>Many buyers open the site on a phone, often on a slow connection. I built it with simple HTML and CSS and kept the pictures small, so it stays light.</p>
+    </section>
+
+    <section class="story-part is-end">
+      <h2>It’s live</h2>
+      <p>Shops, hotels and families can now see what Diamond Fibre makes and message them directly.</p>
+      <a href="https://diamondfibre.shop" target="_blank" rel="noopener noreferrer" class="cs-primary-cta">Visit the site ↗</a>
+    </section>
+
+    <div class="cs-main">
     <!-- Case Study Footer & Action Navigation -->
     <footer class="cs-footer">
       <div class="cs-footer-cta">
-        <h3>Need a brand website or digital product designed?</h3>
-        <p>I combine clear visual storytelling with solid frontend code to help businesses establish credible digital presence.</p>
+        <h3>Does your business need a website like this?</h3>
+        <p>I design and build websites that show people what you make and how to reach you. <a href="/services/website-design/">See how I build business websites</a>.</p>
         <a href="mailto:mustafakota88@gmail.com?subject=Brand%20Website%20Inquiry" class="cs-primary-cta">
           Start a Project Conversation
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
         </a>
+        <!--whatsapp: Hi Mustafa, I saw the Diamond Fibre website. I need a website too.-->
       </div>
 
       <nav class="cs-project-nav" aria-label="Project Navigation">
-        <a href="/work/dayora/">
+        <a href="/work/shoewave/">
           ← Previous Case Study
-          <strong>Dayora Productivity App</strong>
+          <strong>Shoewave Shopping App</strong>
         </a>
         <a href="/work/aluxsystem/" style="text-align: right;">
           Next Case Study →
@@ -294,7 +305,10 @@
         </a>
       </nav>
     </footer>
+    </div>
   </main>
+
+  <!--footer-->
 </body>
 
 </html>

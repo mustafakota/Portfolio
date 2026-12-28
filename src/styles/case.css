@@ -1,0 +1,167 @@
+/* Case study that opens over the page. The standalone /work/ pages use case-study.css. */
+
+.case {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.case-back {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-color);
+}
+
+.case-close {
+  position: fixed;
+  top: 20px;
+  right: max(20px, 3vw);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  color: var(--bg-color);
+}
+
+.case-close:hover {
+  background: var(--signal);
+  color: #0d0d0e;
+}
+
+.case :is(a, button):focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+}
+
+.case-body {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 36px 5vw 80px;
+}
+
+.case-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.case-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 32px clamp(32px, 6vw, 96px);
+  margin-top: 56px;
+}
+
+.case-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 28px;
+  margin-bottom: 32px;
+  padding-right: 72px;
+}
+
+.case-title h2 {
+  font-size: clamp(2.4rem, 5.4vw, 4.6rem);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.case-title p {
+  color: var(--text-secondary);
+}
+
+.case-lead {
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.case-tags {
+  max-width: 20em;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.case-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.case-part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 20px clamp(32px, 6vw, 96px);
+  margin-top: 104px;
+}
+
+.case-part h3 {
+  font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+  line-height: 1.15;
+}
+
+.case-part p {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--text-soft);
+}
+
+.case-part img {
+  grid-column: 1 / -1;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 28px;
+  border-radius: 14px;
+}
+
+.case-next {
+  display: block;
+  width: 100%;
+  margin-top: 120px;
+  padding: 40px 0 0;
+  border-top: 1px solid var(--line);
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 7vw, 6rem);
+  font-weight: 600;
+  line-height: 1.05;
+  text-align: left;
+  transition: color 0.25s ease;
+}
+
+.case-next:hover {
+  color: var(--signal-text);
+}
+
+.case-next span {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+@media (max-width: 900px) {
+  .case-head,
+  .case-part {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-tags {
+    order: 1;
+  }
+
+  .case-part {
+    margin-top: 72px;
+  }
+}

@@ -4,13 +4,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ALUXSYSTEM Case Study — SaaS ERP Product Design & Architecture | Mustafa Kota</title>
+  <title>ALUXSYSTEM: ERP UX Design Case Study | Mustafa Kota</title>
   <meta name="description"
-    content="Case study on ALUXSYSTEM: an operational B2B SaaS ERP platform designed for aluminium window and door fabricators to streamline quotations, site tracking, inventory, and workflows." />
+    content="How I designed ALUXSYSTEM, a SaaS ERP for aluminium window and door makers, so that no customer, quote or promised phone call gets forgotten." />
   <link rel="canonical" href="https://www.mustafakota.site/work/aluxsystem/" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="author" content="Mustafa Kota" />
   <meta name="theme-color" content="#0d0d0e" />
+  <!-- The visitor's theme, set before anything is drawn. Dark unless they chose light. -->
+  <script>
+    try { if (localStorage.getItem('theme') === 'light') { document.documentElement.dataset.theme = 'light'; document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#f0f0f2') } } catch { /* storage blocked: stay dark */ }
+  </script>
 
   <!-- Favicon References -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -24,21 +28,23 @@
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Mustafa Kota" />
-  <meta property="og:title" content="ALUXSYSTEM Case Study — SaaS ERP Product Design & Architecture" />
+  <meta property="og:title" content="ALUXSYSTEM, software for window and door makers" />
   <meta property="og:description"
-    content="How I designed ALUXSYSTEM: an end-to-end B2B SaaS ERP solving complex quote pipelines, site measurements, and inventory challenges for aluminium fabricators." />
+    content="How I designed it so no customer, quote or promised call gets forgotten." />
   <meta property="og:url" content="https://www.mustafakota.site/work/aluxsystem/" />
-  <meta property="og:image" content="https://www.mustafakota.site/Screenshot%20(159).png" />
-  <meta property="og:image:secure_url" content="https://www.mustafakota.site/Screenshot%20(159).png" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:alt" content="ALUXSYSTEM SaaS ERP Dashboard Overview" />
+  <meta property="og:image" content="https://www.mustafakota.site/share/aluxsystem.jpg" />
+  <meta property="og:image:secure_url" content="https://www.mustafakota.site/share/aluxsystem.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Software that never forgets a customer: the ALUXSYSTEM dashboard with seven overdue follow-ups" />
 
   <!-- Twitter / X Cards -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ALUXSYSTEM Case Study — SaaS ERP Product Design | Mustafa Kota" />
+  <meta name="twitter:title" content="ALUXSYSTEM, software for window and door makers" />
   <meta name="twitter:description"
-    content="End-to-end product design and software architecture for a specialized aluminium fabrication ERP platform." />
-  <meta name="twitter:image" content="https://www.mustafakota.site/Screenshot%20(159).png" />
+    content="How I designed it so no customer, quote or promised call gets forgotten." />
+  <meta name="twitter:image" content="https://www.mustafakota.site/share/aluxsystem.jpg" />
 
   <!-- Inter & Clash Display Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,6 +56,8 @@
 
   <!-- Case Study Stylesheet -->
   <link rel="stylesheet" href="/src/styles/case-study.css" />
+  <link rel="stylesheet" href="/src/styles/story.css" />
+  <script type="module" src="/src/story/aluxsystem.js"></script>
 
   <!-- Structured Data: Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -82,10 +90,11 @@
       {
         "@type": "Article",
         "@id": "https://www.mustafakota.site/work/aluxsystem/#article",
-        "headline": "ALUXSYSTEM Case Study — B2B SaaS ERP Product Design & Architecture",
-        "description": "Comprehensive design documentation for ALUXSYSTEM, a SaaS platform for aluminium fabricators.",
+        "headline": "ALUXSYSTEM: ERP UX Design Case Study",
+        "description": "How I designed ALUXSYSTEM, a SaaS ERP for aluminium window and door makers, so that no customer, quote or promised phone call gets forgotten.",
         "author": {
           "@type": "Person",
+          "@id": "https://www.mustafakota.site/#person",
           "name": "Mustafa Kota",
           "url": "https://www.mustafakota.site/"
         },
@@ -95,8 +104,9 @@
           "url": "https://www.mustafakota.site/"
         },
         "mainEntityOfPage": "https://www.mustafakota.site/work/aluxsystem/",
-        "image": "https://www.mustafakota.site/Screenshot%20(159).png",
+        "image": "https://www.mustafakota.site/share/aluxsystem.jpg",
         "datePublished": "2026-06-01",
+        "dateModified": "2026-12-28",
         "keywords": ["SaaS ERP", "Product Design", "UI/UX Case Study", "Aluminium Fabrication Software", "Workflow Architecture", "Design Systems"]
       }
     ]
@@ -113,7 +123,7 @@
   </script>
 </head>
 
-<body class="case-study-page">
+<body class="case-study-page is-story" id="top">
   <!-- Top Navigation Header -->
   <header class="cs-header">
     <a href="/" class="cs-logo" aria-label="Mustafa Kota Homepage">Mustafa.</a>
@@ -135,175 +145,181 @@
     <span class="current">ALUXSYSTEM</span>
   </nav>
 
-  <!-- Main Article Container -->
-  <main class="cs-main">
-    <!-- Hero Header -->
-    <header class="cs-hero">
-      <span class="cs-badge">B2B SaaS ERP • Product Design &amp; Architecture</span>
-      <h1 class="cs-title">ALUXSYSTEM — Operations &amp; Workflow ERP for Aluminium Fabricators</h1>
-      <p class="cs-lead">
-        An operational software platform designed and built for aluminium window and door fabricators to streamline quotation pipelines, on-site measurements, material inventory, and project tracking.
-      </p>
-
-      <!-- Metadata Grid -->
-      <div class="cs-meta-grid">
-        <div class="cs-meta-item">
-          <h4>My Role</h4>
-          <p>Product Design &amp; Architecture</p>
-        </div>
-        <div class="cs-meta-item">
-          <h4>Company / Platform</h4>
-          <p>AluSync / ALUXSYSTEM</p>
-        </div>
-        <div class="cs-meta-item">
-          <h4>Deliverables</h4>
-          <p>User Workflows, SaaS UI/UX, Design System</p>
-        </div>
-        <div class="cs-meta-item">
-          <h4>Live Production App</h4>
-          <a href="https://app.aluxsystem.in" target="_blank" rel="noopener noreferrer">app.aluxsystem.in ↗</a>
-        </div>
-      </div>
+  <main>
+    <header class="story-top">
+      <h1>ALUXSYSTEM: software that never forgets a customer</h1>
+      <p>People who make aluminium windows and doors talk to many customers at once. I designed an ERP that gives them one place for every customer, every quote and every promised phone call.</p>
+      <dl class="story-facts">
+        <div><dt>My role</dt><dd>Product design and architecture</dd></div>
+        <div><dt>Company</dt><dd>AluSync</dd></div>
+        <div><dt>What I made</dt><dd>User flows, screens, design system</dd></div>
+        <div><dt>Live app</dt><dd><a href="https://app.aluxsystem.in" target="_blank" rel="noopener noreferrer">app.aluxsystem.in</a></dd></div>
+      </dl>
     </header>
 
-    <!-- Primary macOS Interface Preview -->
-    <div class="cs-window">
-      <div class="cs-window-bar">
-        <div class="cs-dots">
-          <span class="cs-dot red"></span>
-          <span class="cs-dot yellow"></span>
-          <span class="cs-dot green"></span>
+    <section class="scene" aria-label="Before and after">
+      <div class="scene-stage">
+        <canvas aria-hidden="true"></canvas>
+        <div class="scene-lines">
+          <p class="scene-line">One customer. Four different places.</p>
+          <p class="scene-line">Miss one, and nobody calls back.</p>
+          <p class="scene-line">So I put it all on one card.</p>
         </div>
-        <div class="cs-pill">https://app.aluxsystem.in — Operational Dashboard</div>
+        <div class="scene-pieces">
+          <div class="piece is-paper"><p>Mr Sharma<br /><b data-from="site">Green Park</b><br />6 windows, 2 doors</p></div>
+          <div class="piece is-chat"><p>Please call me <b data-from="call">Monday</b> about the price<span>9:12 pm</span></p></div>
+          <div class="piece is-table">
+            <table>
+              <tr><th>Customer</th><th>Quote</th></tr>
+              <tr><td>Sharma</td><td data-from="status">Sent</td></tr>
+              <tr><td>Iyer</td><td>?</td></tr>
+            </table>
+          </div>
+          <div class="piece is-sum"><p data-from="total">184000</p><div aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        </div>
+        <div class="scene-card">
+          <h3>Mr Sharma</h3>
+          <dl>
+            <div><dt>Site</dt><dd data-to="site">Green Park</dd></div>
+            <div><dt>Next call</dt><dd data-to="call">Monday</dd></div>
+            <div><dt>Status</dt><dd data-to="status">Quoted</dd></div>
+            <div><dt>Amount</dt><dd data-to="total">₹1,84,000</dd></div>
+          </dl>
+        </div>
+        <p class="story-note">A made-up customer, drawn for this page.</p>
       </div>
-      <img src="/Screenshot (159).png" alt="ALUXSYSTEM Operational SaaS ERP Dashboard interface displaying active projects, quotes, and fabrication metrics" loading="eager" />
-    </div>
-    <p class="cs-caption">Fig 1.1 — ALUXSYSTEM unified operational dashboard tracking fabrication quotes, active site tasks, and inventory levels.</p>
+    </section>
 
-    <!-- Deep Dive Article Content -->
-    <article class="cs-article">
-      <!-- Section 1 -->
-      <section class="cs-section">
-        <h2>01. Executive Summary &amp; Operational Context</h2>
-        <p>
-          Aluminium window and door fabrication is a highly specialized manufacturing and construction trade. Fabricators operate in a fast-paced environment juggling architectural blueprints, millimeter-accurate site measurements, volatile glass and aluminium extrusion costs, and decentralized workshop labor.
-        </p>
-        <p>
-          Before ALUXSYSTEM, workshop owners and project managers managed these operations across loose paper notes, fragmented spreadsheets, manual calculators, and endless WhatsApp messages. This led to frequent calculation errors in cutting lists, delayed client quotations, missing follow-ups, and painful material wastage.
-        </p>
-        <div class="cs-highlight-box">
-          <p>
-            <strong>Core Mission:</strong> Move beyond theoretical UI concepts to design an enterprise-grade SaaS system that understands the genuine mechanics of the fabrication floor: <em>Understand the workflow → Map information architecture → Design scalable UI → Partner with engineering → Validate with working production code.</em>
-          </p>
-        </div>
-      </section>
+    <section class="story-part">
+      <h2>What was going wrong</h2>
+      <p>Workshops were running the business on paper notes, spreadsheets, calculators and WhatsApp. That caused three problems.</p>
+      <ul class="story-problems">
+        <li><strong>Calls were forgotten</strong>A promise to call on Monday stayed inside one person’s chat.</li>
+        <li><strong>Quotes went out late</strong>Sizes, glass, parts and labour were worked out by hand every time.</li>
+        <li><strong>Nobody saw everything</strong>Progress was spread over separate messages, so the full picture was missing.</li>
+      </ul>
+    </section>
 
-      <!-- Section 2 -->
-      <section class="cs-section">
-        <h2>02. The Core Problems Identified</h2>
-        <p>
-          Through direct engagement with prospects and workshop fabricators at AluSync, I identified three primary operational bottlenecks:
-        </p>
-        <div class="cs-workflow-grid">
-          <div class="cs-card">
-            <div class="cs-card-num">PROBLEM 01</div>
-            <h4>Complex Quote Estimation</h4>
-            <p>Calculating custom aluminium profiles, glass thickness, hardware accessories, and labor charges required hours per quote, making rapid customer responses impossible.</p>
-          </div>
-          <div class="cs-card">
-            <div class="cs-card-num">PROBLEM 02</div>
-            <h4>Disorganized Site Tracking</h4>
-            <p>Fabrication jobs depend on strict on-site milestones (rough opening measurements, frame installation, glass glazing). Progress was lost in individual chat threads.</p>
-          </div>
-          <div class="cs-card">
-            <div class="cs-card-num">PROBLEM 03</div>
-            <h4>Profile Scrap &amp; Inventory Leaks</h4>
-            <p>Standard aluminium extrusions come in fixed 6-meter lengths. Poor cutting calculations generated costly scrap offcuts with no central inventory record.</p>
-          </div>
+    <section class="story-part">
+      <h2>Start the day with what’s late</h2>
+      <p>When you open the app, the first question should be “who is waiting for me?” So the screen answers that before anything else.</p>
+      <div class="tour">
+        <ul class="tour-list">
+          <li>
+            <button type="button" data-area="742 256 362 139" aria-pressed="true">
+              <strong>Red means late</strong>
+              Late calls are the only red box in the row, so your eye goes there first.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="1391 704 476 232" aria-pressed="false">
+              <strong>Every late customer has a button</strong>
+              You can update them right here, without opening another page.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="360 608 991 300" aria-pressed="false">
+              <strong>Today’s calls in one list</strong>
+              One button sends the list, and an empty day says “You’re all caught up”.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="15 306 280 100" aria-pressed="false">
+              <strong>Quoted or not quoted</strong>
+              The menu sorts every site by the one thing that matters next.
+            </button>
+          </li>
+        </ul>
+        <div class="tour-view">
+          <img src="/shots/aluxsystem-dashboard.webp" width="1920" height="1080" alt="The ALUXSYSTEM dashboard with follow-up counts, an overdue list and a menu" loading="lazy" />
+          <span class="tour-frame" aria-hidden="true"></span>
         </div>
-      </section>
-
-      <!-- Section 3: Supporting Screenshot 1 -->
-      <div class="cs-window">
-        <div class="cs-window-bar">
-          <div class="cs-dots">
-            <span class="cs-dot red"></span>
-            <span class="cs-dot yellow"></span>
-            <span class="cs-dot green"></span>
-          </div>
-          <div class="cs-pill">ALUXSYSTEM — Quotation &amp; Pipeline Analytics</div>
-        </div>
-        <img src="/Screenshot (160).png" alt="ALUXSYSTEM Analytics interface showing quotation stages, customer follow-up pipelines, and financial metrics" loading="lazy" />
       </div>
-      <p class="cs-caption">Fig 1.2 — Pipeline analytics and quote conversion tracking designed for clear operational oversight.</p>
+    </section>
 
-      <!-- Section 4 -->
-      <section class="cs-section">
-        <h2>03. Product Architecture &amp; User Workflows</h2>
-        <p>
-          To make complex technical operations effortless, I structured ALUXSYSTEM around four interconnected modules:
-        </p>
-        <ul>
-          <li><strong>Executive Dashboard:</strong> Real-time overview of pending quotations, active jobs on the workshop floor, impending delivery dates, and material stock alerts.</li>
-          <li><strong>Quotation Engine:</strong> Dynamic calculation engine that lets estimators select extrusion series (sliding, casement, facade), input rough opening dimensions, specify glass types, and generate PDF quotations in minutes.</li>
-          <li><strong>Site &amp; Client Tracking:</strong> Dedicated customer records with attached architectural CAD files, site measurement revisions, follow-up logs, and billing history.</li>
-          <li><strong>Inventory &amp; Production Orders:</strong> Tracking raw aluminium bars, hardware accessories, gaskets, and glass orders directly mapped to specific customer jobs.</li>
-        </ul>
-      </section>
-
-      <!-- Section 5: Supporting Screenshot 2 -->
-      <div class="cs-window">
-        <div class="cs-window-bar">
-          <div class="cs-dots">
-            <span class="cs-dot red"></span>
-            <span class="cs-dot yellow"></span>
-            <span class="cs-dot green"></span>
+    <section class="story-part">
+      <h2>Try it yourself</h2>
+      <p>Three customers are waiting. Press Update to set their next call.</p>
+      <div class="late" hidden>
+        <p class="late-count" aria-live="polite">Overdue <b>3</b></p>
+        <div class="late-list">
+          <div class="late-card" data-late="Late by 1 day">
+            <div><span class="late-badge">Late by 1 day</span><strong>Mr Sharma</strong><span>Green Park</span></div>
+            <button type="button">Update<span class="cs-hidden"> Mr Sharma</span></button>
           </div>
-          <div class="cs-pill">ALUXSYSTEM — Site Measurement &amp; Order Follow-up</div>
+          <div class="late-card" data-late="Late by 2 days">
+            <div><span class="late-badge">Late by 2 days</span><strong>Mrs Iyer</strong><span>Lake View</span></div>
+            <button type="button">Update<span class="cs-hidden"> Mrs Iyer</span></button>
+          </div>
+          <div class="late-card" data-late="Late by 4 days">
+            <div><span class="late-badge">Late by 4 days</span><strong>Mr Khan</strong><span>Station Road</span></div>
+            <button type="button">Update<span class="cs-hidden"> Mr Khan</span></button>
+          </div>
+          <div class="late-done" hidden>
+            <strong>You’re all caught up</strong>
+            <p>Nobody is waiting for a call.</p>
+            <button type="button" class="late-again">Start again</button>
+          </div>
         </div>
-        <img src="/Screenshot (157).png" alt="ALUXSYSTEM Site tracking and customer measurement details view" loading="lazy" />
       </div>
-      <p class="cs-caption">Fig 1.3 — Detailed job specifications, site measurements, and execution checkpoints.</p>
+      <p class="story-note" style="margin-top: 20px;">A small copy made for this page. The names are made up.</p>
+    </section>
 
-      <!-- Section 6 -->
-      <section class="cs-section">
-        <h2>04. Interface &amp; Interaction Design Decisions</h2>
-        <p>
-          Unlike consumer apps, enterprise B2B tools require dense data displays, rapid keyboard entry, and high visual contrast. Key design decisions included:
-        </p>
-        <ul>
-          <li><strong>High Information Density without Visual Clutter:</strong> Tabular views with sticky action headers, persistent search filters, and contextual status tags to keep fabricators focused on actionable rows.</li>
-          <li><strong>Progressive Disclosure in Estimations:</strong> Complex profile cutlists and accessory breakdowns are housed in expandable drawers rather than multi-page redirects, preventing workflow interruption.</li>
-          <li><strong>Dark-Mode Optimization:</strong> Crafted a sleek, high-contrast dark interface that reduces eye strain in mixed indoor lighting (office desks vs. brightly lit factory floors).</li>
+    <section class="story-part">
+      <h2>Answer the owner’s questions</h2>
+      <p>An owner doesn’t want charts. They want to know how business is going, so each part of this page answers one question.</p>
+      <div class="tour">
+        <ul class="tour-list">
+          <li>
+            <button type="button" data-area="360 412 739 487" aria-pressed="true">
+              <strong>Do new sites get a quote?</strong>
+              The first path shows how many sites came in, and how many were quoted.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="1129 412 738 487" aria-pressed="false">
+              <strong>What happens after the quote?</strong>
+              The second path follows each quote to approved or rejected.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="1505 260 362 132" aria-pressed="false">
+              <strong>How much did we win?</strong>
+              The approved amount gets the biggest box, in rupees and square feet.
+            </button>
+          </li>
         </ul>
-      </section>
+        <div class="tour-view">
+          <img src="/shots/aluxsystem-analytics.webp" width="1920" height="1080" alt="The ALUXSYSTEM analytics page with two pipelines and the approved amount" loading="lazy" />
+          <span class="tour-frame" aria-hidden="true"></span>
+        </div>
+      </div>
+      <p class="story-note" style="margin-top: 20px;">Shown with an empty test account.</p>
+    </section>
 
-      <!-- Section 7 -->
-      <section class="cs-section">
-        <h2>05. Development Collaboration &amp; Working Platform</h2>
-        <p>
-          A great product design must survive contact with engineering and real users. Throughout the project, I worked closely with developers to:
-        </p>
-        <ul>
-          <li>Establish a reusable component library in React, matching tokens defined in Figma.</li>
-          <li>Map out API payload structures and edge cases (e.g., zero inventory states, oversized window dimension warnings).</li>
-          <li>Conduct user feedback sessions with workshop estimators to refine button placement, tab order, and validation alerts.</li>
-        </ul>
-        <p>
-          ALUXSYSTEM is actively deployed and running at <a href="https://app.aluxsystem.in" target="_blank" rel="noopener noreferrer" style="color: #60a5fa; font-weight: 600;">app.aluxsystem.in</a>, serving as tangible proof of complete product lifecycle design execution.
-        </p>
-      </section>
-    </article>
+    <section class="story-part">
+      <h2>Made with the people who build it and use it</h2>
+      <p>I worked closely with the developers. We made one set of React components that matches my Figma file, so new screens look right from the start. We also planned for the awkward moments, such as empty lists and sizes that are too big to make.</p>
+      <p>Then the people who prepare quotes tried it. Their feedback changed where buttons sit, the order you move through a form, and when a warning appears.</p>
+    </section>
 
+    <section class="story-part is-end">
+      <h2>It’s live and in use</h2>
+      <p>ALUXSYSTEM is running today. The biggest lesson for me was that good work software starts with what people forget, not with what they can do. I wrote the other lessons in a <a href="/guides/erp-ux-design/">short guide to ERP design</a>.</p>
+      <a href="https://app.aluxsystem.in" target="_blank" rel="noopener noreferrer" class="cs-primary-cta">Open the live app ↗</a>
+    </section>
+
+    <div class="cs-main">
     <!-- Case Study Footer & Action Navigation -->
     <footer class="cs-footer">
       <div class="cs-footer-cta">
         <h3>Building a SaaS platform or complex web app?</h3>
-        <p>I design intuitive interfaces and workflow architectures for software products that solve real business problems.</p>
+        <p>I design dashboards, ERP tools and web apps around the way people really work. <a href="/services/saas-design/">See how I work on SaaS products</a>.</p>
         <a href="mailto:mustafakota88@gmail.com?subject=Product%20Design%20Inquiry" class="cs-primary-cta">
           Let's Discuss Your Product
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
         </a>
+        <!--whatsapp: Hi Mustafa, I saw your ALUXSYSTEM project. I have a product in mind.-->
       </div>
 
       <nav class="cs-project-nav" aria-label="Project Navigation">
@@ -317,7 +333,10 @@
         </a>
       </nav>
     </footer>
+    </div>
   </main>
+
+  <!--footer-->
 </body>
 
 </html>

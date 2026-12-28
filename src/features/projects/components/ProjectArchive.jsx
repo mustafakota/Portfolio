@@ -1,168 +1,47 @@
+import { useState } from 'react'
 import { archiveProjects } from '../data/projectsData'
+import { shotSet } from '../data/shotSizes'
 
-export default function ProjectArchive({ onSelectProject }) {
+export default function ProjectArchive({ onOpen }) {
+  const [active, setActive] = useState(null)
+
   return (
-    <div className="project-slide archive-slide">
-      <div
-        style={{
-          maxWidth: '1300px',
-          width: '100%',
-          padding: '0 5vw',
-          margin: '0 auto',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '40px'
-        }}
-      >
-        {/* Archive Header */}
-        <div
-          className="archive-header"
-          style={{
-            borderBottom: '1px solid rgba(255,255,255,0.1)',
-            paddingBottom: '24px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'flex-end',
-            flexWrap: 'wrap',
-            gap: '20px'
-          }}
-        >
-          <div>
-            <p
-              style={{
-                textTransform: 'uppercase',
-                letterSpacing: '2px',
-                color: 'var(--text-secondary)',
-                marginBottom: '8px',
-                fontSize: '0.875rem'
-              }}
+    <div className="work-archive">
+      <h3>More projects</h3>
+      <div className="archive-grid">
+        {archiveProjects.map((project) => {
+          const here = project.id === 'unroll' // opens on this page, the others have their own
+          return (
+            <a
+              key={project.id}
+              className="archive-card"
+              href={`/work/${project.id}/`}
+              onClick={here ? (e) => onOpen(e, project) : undefined}
+              data-strand="frame"
+              data-strand-group="archive"
+              data-strand-gap="1"
+              data-strand-radius="18"
+              data-strand-active={active === project.id ? '' : undefined}
+              onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(project.id)}
+              onFocus={() => setActive(project.id)}
+              onBlur={() => setActive(null)}
             >
-              Project Archive
-            </p>
-            <h3 style={{ fontSize: 'clamp(2.2rem, 4vw, 3.5rem)', fontFamily: "'Clash Display', sans-serif", margin: 0 }}>
-              More Selected Works
-            </h3>
-          </div>
-          <p className="text-body" style={{ maxWidth: '480px', margin: 0, fontSize: '0.95rem' }}>
-            Explore additional mobile prototypes, design systems, and workflow applications.
-          </p>
-        </div>
-
-        {/* Archive Cards Grid */}
-        <div
-          className="archive-cards-grid"
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-            gap: '24px',
-            width: '100%'
-          }}
-        >
-          {archiveProjects.map((proj) => {
-            const isInternal = proj.id === 'unroll'
-            const href = isInternal ? '/work/unroll/' : proj.link
-
-            return (
-              <a
-                key={proj.title}
-                href={href}
-                target={isInternal ? '_self' : '_blank'}
-                rel={isInternal ? undefined : 'noopener noreferrer'}
-                onClick={(e) => {
-                  if (isInternal && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
-                    e.preventDefault()
-                    onSelectProject(proj)
-                    if (typeof window !== 'undefined') {
-                      window.history.pushState({ projectId: proj.id }, '', '/work/unroll/')
-                    }
-                  } else if (!isInternal) {
-                    // Let default anchor navigation open Figma link
-                  }
-                }}
-                className="glass-panel"
-                style={{
-                  padding: '28px',
-                  borderRadius: '20px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  cursor: 'pointer',
-                  transition: 'transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease',
-                  minHeight: '260px',
-                  backgroundColor: 'rgba(255, 255, 255, 0.02)',
-                  textDecoration: 'none',
-                  color: 'inherit'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-6px)'
-                  e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.2)'
-                  e.currentTarget.style.boxShadow = '0 20px 40px rgba(0,0,0,0.45)'
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0)'
-                  e.currentTarget.style.borderColor = 'var(--glass-border)'
-                  e.currentTarget.style.boxShadow = 'none'
-                }}
-                aria-label={`View ${proj.title} ${isInternal ? 'Case Study' : 'Prototype'}`}
-              >
-              <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '14px' }}>
-                  <span
-                    style={{
-                      fontSize: '0.75rem',
-                      textTransform: 'uppercase',
-                      letterSpacing: '1.5px',
-                      color: 'var(--text-secondary)'
-                    }}
-                  >
-                    {proj.role}
-                  </span>
-                  <span style={{ fontSize: '1rem', color: 'var(--text-primary)', opacity: 0.7 }}>↗</span>
-                </div>
-
-                <h4 style={{ fontSize: '1.75rem', fontFamily: "'Clash Display', sans-serif", marginBottom: '12px' }}>
-                  {proj.title}
-                </h4>
-
-                <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '24px' }}>
-                  {proj.desc}
-                </p>
+              <div className={`archive-shot is-${project.device}`}>
+                <img
+                  src={project.image}
+                  srcSet={shotSet(project.image)}
+                  sizes="(max-width: 900px) 90vw, 440px"
+                  alt={`${project.title} main screen`}
+                  loading="lazy"
+                  data-shot={here ? project.id : undefined}
+                />
               </div>
-
-              <div>
-                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '20px' }}>
-                  {proj.tags.slice(0, 3).map((tag) => (
-                    <span
-                      key={tag}
-                      style={{
-                        fontSize: '0.75rem',
-                        padding: '4px 10px',
-                        borderRadius: '12px',
-                        background: 'rgba(255,255,255,0.05)',
-                        color: 'var(--text-secondary)'
-                      }}
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                <div
-                  style={{
-                    fontSize: '0.875rem',
-                    fontWeight: 500,
-                    color: 'var(--text-primary)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '6px'
-                  }}
-                >
-                  View Case Study <span style={{ transition: 'transform 0.2s ease' }}>→</span>
-                </div>
-              </div>
+              <h4>{project.title}</h4>
+              <p>{project.desc}</p>
+              <span className="archive-go">View case study</span>
             </a>
-          )})}
-        </div>
+          )
+        })}
       </div>
     </div>
   )

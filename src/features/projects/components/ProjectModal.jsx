@@ -1,244 +1,173 @@
-import { useEffect } from 'react'
-import { motion } from 'framer-motion'
+import { useEffect, useLayoutEffect, useRef } from 'react'
+import { usePresence } from 'framer-motion'
+import gsap from 'gsap'
 import { X } from 'lucide-react'
+import { prefersReducedMotion } from '../../hero/openingStore'
+import { smallShot } from '../data/shotSizes'
 
-export default function ProjectModal({ project, onClose }) {
+/** Values that place `el` exactly over `from`. */
+const matchRect = (el, from) => {
+  const a = from.getBoundingClientRect()
+  const b = el.getBoundingClientRect()
+  if (!a.width || a.right < 0 || a.left > window.innerWidth || a.bottom < 0 || a.top > window.innerHeight) return null
+  return { x: a.left - b.left, y: a.top - b.top, scale: a.width / b.width }
+}
+
+export default function ProjectModal({ project, next, findShot, onClose, onOpen }) {
+  const rootRef = useRef(null)
+  const shotRef = useRef(null)
+  const closeRef = useRef(null)
+  const first = useRef(true)
+  const [isPresent, safeToRemove] = usePresence()
+
   useEffect(() => {
-    // Prevent background scrolling while allowing data-lenis-prevent to work natively on the modal
+    window.lenis?.stop()
     document.body.style.overflow = 'hidden'
-
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose?.()
-    }
-    window.addEventListener('keydown', handleKeyDown)
-
+    closeRef.current?.focus({ preventScroll: true })
     return () => {
+      window.lenis?.start()
       document.body.style.overflow = ''
-      window.removeEventListener('keydown', handleKeyDown)
     }
+  }, [])
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') return onClose()
+      if (e.key !== 'Tab') return
+      // Keep the keyboard inside the case study while it's open
+      const items = [...rootRef.current.querySelectorAll('a[href], button')]
+      const edge = e.shiftKey ? items[0] : items[items.length - 1]
+      if (document.activeElement === edge || !rootRef.current.contains(document.activeElement)) {
+        e.preventDefault()
+        ;(e.shiftKey ? items[items.length - 1] : items[0]).focus()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
   }, [onClose])
 
-  if (!project) return null
+  // Opening: the project's screenshot grows into the page
+  useLayoutEffect(() => {
+    const root = rootRef.current
+    const opening = first.current
+    root.scrollTop = 0
+    const ctx = gsap.context(() => {
+      if (prefersReducedMotion()) return
+      const source = opening && findShot(project.id)
+      const from = source && matchRect(shotRef.current, source)
+      const tl = gsap.timeline({ onComplete: () => (first.current = false) })
+      if (opening) tl.fromTo('.case-back', { opacity: 0 }, { opacity: 1, duration: 0.45, ease: 'power2.out' }, 0)
+      if (from) {
+        tl.fromTo(
+          shotRef.current,
+          { ...from, transformOrigin: '0 0' },
+          { x: 0, y: 0, scale: 1, duration: 0.95, ease: 'expo.inOut', clearProps: 'transform' },
+          0
+        )
+      } else {
+        tl.fromTo(shotRef.current, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 0.05)
+      }
+      tl.fromTo(
+        '.case-rise',
+        { opacity: 0, y: 36 },
+        { opacity: 1, y: 0, duration: 0.8, stagger: 0.07, ease: 'expo.out' },
+        from ? 0.6 : 0.2
+      )
+    }, root)
+    return () => ctx.revert()
+  }, [project.id, findShot])
 
-  const heroAlt = project.composition?.primary?.alt || `${project.title} - Interface Overview`
-  const img1Alt = project.composition?.secondary?.alt || `${project.title} - Workflow and Details View`
-  const img2Alt = `${project.title} - Features and Specifications`
+  // Closing: it shrinks back into its place in the row
+  useEffect(() => {
+    if (isPresent) return
+    const root = rootRef.current
+    if (prefersReducedMotion()) return safeToRemove()
+    const source = findShot(project.id)
+    const to = root.scrollTop < window.innerHeight * 0.6 && source && matchRect(shotRef.current, source)
+    const tl = gsap.timeline({ onComplete: safeToRemove })
+    if (to) {
+      tl.to('.case-rise, .case-close', { opacity: 0, duration: 0.2 }, 0)
+        .to(shotRef.current, { ...to, transformOrigin: '0 0', duration: 0.7, ease: 'expo.inOut' }, 0)
+        .to('.case-back', { opacity: 0, duration: 0.4, ease: 'power2.in' }, 0.25)
+    } else {
+      tl.to(root, { opacity: 0, y: 40, duration: 0.35, ease: 'power2.in' })
+    }
+    return () => tl.kill()
+  }, [isPresent, safeToRemove, findShot, project.id])
+
+  const main = project.composition?.primary ?? { image: project.image, alt: `${project.title} main screen` }
+  // The page's smaller copy stands in until the full-size screenshot has loaded
+  const small = smallShot(main.image)
+  const linkLabel =
+    { aluxsystem: 'Open the app ↗', 'diamond-fibre': 'Visit the website ↗', unroll: 'Open the Figma prototype ↗' }[project.id] ??
+    'View the file ↗'
+
+  const parts = [
+    { title: 'Introduction', text: project.intro, image: project.image1 },
+    { title: 'The goal', text: project.goal, image: project.image2 },
+    { title: 'Conclusion', text: project.conclusion }
+  ]
 
   return (
-    <motion.div
-      initial={{ y: '100vh' }}
-      animate={{ y: 0 }}
-      exit={{ y: '100vh' }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      data-lenis-prevent="true"
-      className="no-scrollbar"
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 99999999,
-        backgroundColor: 'var(--bg-color)',
-        overflowY: 'auto',
-        overflowX: 'hidden',
-        display: 'flex',
-        flexDirection: 'column'
-      }}
+    <div
+      ref={rootRef}
+      className="case no-scrollbar"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="modal-project-title"
+      aria-labelledby="case-title"
+      data-lenis-prevent="true"
     >
-      {/* Close Button */}
-      <button
-        onClick={onClose}
-        className="modal-close-btn"
-        style={{
-          position: 'fixed',
-          top: '80px',
-          right: '40px',
-          width: '60px',
-          height: '60px',
-          borderRadius: '50%',
-          backgroundColor: 'var(--text-primary)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 100,
-          color: 'var(--bg-color)',
-          transition: 'transform 0.3s ease'
-        }}
-        onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.1)')}
-        onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-        aria-label="Close Case Study"
-      >
-        <X size={24} />
+      <div className="case-back" />
+      <button ref={closeRef} type="button" className="case-close" onClick={onClose} aria-label="Close the case study">
+        <X size={22} />
       </button>
 
-      {/* Hero Image */}
-      <div className="modal-hero-wrap" style={{ width: '100%', height: '75vh', position: 'relative', flexShrink: 0 }}>
+      <div className="case-body">
+        <header className="case-title case-rise">
+          <h2 id="case-title">{project.title}</h2>
+          <p>{project.role}</p>
+        </header>
         <img
-          src={project.image}
-          alt={heroAlt}
-          loading="lazy"
-          decoding="async"
-          style={{ width: '100%', height: '100%', objectFit: 'contain', backgroundColor: '#111' }}
+          key={main.image}
+          ref={shotRef}
+          className="case-shot"
+          src={main.image}
+          alt={main.alt}
+          width="1920"
+          height="1080"
+          style={small && { background: `url(${small}) center / 100% 100%` }}
         />
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, var(--bg-color), transparent)' }} />
-      </div>
 
-      {/* Content Details */}
-      <div className="modal-content-wrap" style={{ padding: '0 5vw 80px', marginTop: '-60px', position: 'relative', zIndex: 2 }}>
-        <p style={{ textTransform: 'uppercase', letterSpacing: '4px', color: 'var(--text-secondary)', marginBottom: '16px', fontSize: '0.875rem' }}>
-          {project.role}
-        </p>
-        <h2 id="modal-project-title" className="modal-title" style={{ fontSize: 'clamp(3rem, 6vw, 6rem)', fontFamily: "'Clash Display', sans-serif", marginBottom: '32px', lineHeight: 1 }}>
-          {project.title}
-        </h2>
-
-        <div className="modal-overview-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '40px', marginTop: '40px' }}>
-          <div>
-            <h3 style={{ fontSize: '1.5rem', fontFamily: "'Clash Display', sans-serif", marginBottom: '16px' }}>Overview</h3>
-            <p className="text-body" style={{ fontSize: '1.125rem', marginBottom: '32px' }}>{project.desc}</p>
-
-            <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="modal-cta-btn"
-                style={{
-                  display: 'inline-block',
-                  padding: '16px 32px',
-                  backgroundColor: 'var(--text-primary)',
-                  color: 'var(--bg-color)',
-                  borderRadius: '30px',
-                  fontWeight: 500,
-                  transition: 'transform 0.3s ease',
-                  fontSize: '1rem',
-                  textDecoration: 'none'
-                }}
-                onMouseEnter={(e) => (e.target.style.transform = 'scale(1.05)')}
-                onMouseLeave={(e) => (e.target.style.transform = 'scale(1)')}
-              >
-                {project.id === 'aluxsystem' ? 'Launch Production App ↗' : project.id === 'diamond-fibre' ? 'Visit Live Website ↗' : 'View Prototype / File ↗'}
+        <div className="case-head">
+          <p className="case-tags case-rise">{project.tags.join(', ')}</p>
+          <div className="case-rise">
+            <p className="case-lead">{project.desc}</p>
+            <div className="case-links">
+              <a className="pill is-solid" href={project.link} target="_blank" rel="noopener noreferrer">
+                {linkLabel}
               </a>
-
-              {['aluxsystem', 'diamond-fibre', 'dayora', 'unroll'].includes(project.id) && (
-                <a
-                  href={`/work/${project.id}/`}
-                  className="modal-cta-btn glass-panel"
-                  style={{
-                    display: 'inline-block',
-                    padding: '16px 28px',
-                    color: 'var(--text-primary)',
-                    borderRadius: '30px',
-                    fontWeight: 500,
-                    transition: 'transform 0.3s ease',
-                    fontSize: '1rem',
-                    textDecoration: 'none'
-                  }}
-                  onMouseEnter={(e) => (e.target.style.transform = 'scale(1.05)')}
-                  onMouseLeave={(e) => (e.target.style.transform = 'scale(1)')}
-                >
-                  Standalone Page ↗
-                </a>
-              )}
-            </div>
-          </div>
-
-          <div>
-            <h3 style={{ fontSize: '1.5rem', fontFamily: "'Clash Display', sans-serif", marginBottom: '16px' }}>Technologies & Tools</h3>
-            <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-              {project.tags.map((tag) => (
-                <span key={tag} className="glass-panel" style={{ padding: '10px 20px', fontSize: '0.875rem', borderRadius: '100px' }}>
-                  {tag}
-                </span>
-              ))}
+              <a className="pill" href={`/work/${project.id}/`}>
+                Read the full story
+              </a>
             </div>
           </div>
         </div>
 
-        {/* Deep Dive Content */}
-        <div className="modal-deep-dive" style={{ marginTop: '80px', paddingTop: '80px', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
-          {/* Introduction */}
-          <div style={{ marginBottom: '60px' }}>
-            <h3 className="modal-section-title" style={{ fontSize: '2.5rem', fontFamily: "'Clash Display', sans-serif", marginBottom: '24px' }}>
-              Introduction
-            </h3>
-            <p className="text-body" style={{ fontSize: '1.125rem', maxWidth: '800px' }}>
-              {project.intro}
-            </p>
-          </div>
+        {parts.map(({ title, text, image }) => (
+          <section key={title} className="case-part case-rise">
+            <h3>{title}</h3>
+            <p>{text}</p>
+            {image && <img src={image} alt={`${project.title}, ${title.toLowerCase()}`} loading="lazy" />}
+          </section>
+        ))}
 
-          {/* Placeholder 1 Image */}
-          <div
-            className={`case-study-image ${project.device}`}
-            style={{
-              width: '100%',
-              maxWidth: project.device === 'mobile' ? '380px' : '1000px',
-              margin: '0 auto 60px auto',
-              borderRadius: '24px',
-              overflow: 'hidden'
-            }}
-          >
-            <img
-              src={project.image1}
-              alt={img1Alt}
-              loading="lazy"
-              decoding="async"
-              style={{
-                width: '100%',
-                height: 'auto',
-                display: 'block',
-                objectFit: 'contain'
-              }}
-            />
-          </div>
-
-          {/* Goal */}
-          <div style={{ marginBottom: '60px' }}>
-            <h3 className="modal-section-title" style={{ fontSize: '2.5rem', fontFamily: "'Clash Display', sans-serif", marginBottom: '24px' }}>
-              The Goal
-            </h3>
-            <p className="text-body" style={{ fontSize: '1.125rem', maxWidth: '800px' }}>
-              {project.goal}
-            </p>
-          </div>
-
-          {/* Placeholder 2 Image */}
-          <div
-            className={`case-study-image ${project.device}`}
-            style={{
-              width: '100%',
-              maxWidth: project.device === 'mobile' ? '380px' : '1000px',
-              margin: '0 auto 60px auto',
-              borderRadius: '24px',
-              overflow: 'hidden'
-            }}
-          >
-            <img
-              src={project.image2}
-              alt={img2Alt}
-              loading="lazy"
-              decoding="async"
-              style={{
-                width: '100%',
-                height: 'auto',
-                display: 'block',
-                objectFit: 'contain'
-              }}
-            />
-          </div>
-
-          {/* Conclusion */}
-          <div style={{ marginBottom: '60px' }}>
-            <h3 className="modal-section-title" style={{ fontSize: '2.5rem', fontFamily: "'Clash Display', sans-serif", marginBottom: '24px' }}>
-              Conclusion
-            </h3>
-            <p className="text-body" style={{ fontSize: '1.125rem', maxWidth: '800px' }}>
-              {project.conclusion}
-            </p>
-          </div>
-        </div>
+        {next && (
+          <button type="button" className="case-next case-rise" onClick={() => onOpen(next)}>
+            <span>Next project</span>
+            {next.title}
+          </button>
+        )}
       </div>
-    </motion.div>
+    </div>
   )
 }

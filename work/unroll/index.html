@@ -4,13 +4,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Unroll Case Study — Subscription Management Mobile App UX | Mustafa Kota</title>
+  <title>Unroll: Subscription App UX Case Study | Mustafa Kota</title>
   <meta name="description"
-    content="UX research and mobile interface design case study for Unroll: a privacy-first subscription tracking app concept derived from user research with 50+ participants." />
+    content="UX case study on Unroll, a privacy-first subscription tracking app concept shaped by research with 50+ people. No bank details needed." />
   <link rel="canonical" href="https://www.mustafakota.site/work/unroll/" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="author" content="Mustafa Kota" />
   <meta name="theme-color" content="#0d0d0e" />
+  <!-- The visitor's theme, set before anything is drawn. Dark unless they chose light. -->
+  <script>
+    try { if (localStorage.getItem('theme') === 'light') { document.documentElement.dataset.theme = 'light'; document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#f0f0f2') } } catch { /* storage blocked: stay dark */ }
+  </script>
 
   <!-- Favicon References -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -24,21 +28,23 @@
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Mustafa Kota" />
-  <meta property="og:title" content="Unroll Case Study — Subscription Management Mobile App UX" />
+  <meta property="og:title" content="Unroll, see what your subscriptions really cost" />
   <meta property="og:description"
-    content="How user research across 50+ participants shaped a privacy-first mobile app helping users take control of recurring subscription expenses without linking bank credentials." />
+    content="A subscription tracker concept shaped by research with 50+ people. No bank details needed." />
   <meta property="og:url" content="https://www.mustafakota.site/work/unroll/" />
-  <meta property="og:image" content="https://www.mustafakota.site/Unroll1%20(3).png" />
-  <meta property="og:image:secure_url" content="https://www.mustafakota.site/Unroll1%20(3).png" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:alt" content="Unroll Subscription Management Mobile App Interface" />
+  <meta property="og:image" content="https://www.mustafakota.site/share/unroll.jpg" />
+  <meta property="og:image:secure_url" content="https://www.mustafakota.site/share/unroll.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="What your subscriptions really cost: a receipt adding up to ₹1,01,757 in a year" />
 
   <!-- Twitter / X Cards -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Unroll Case Study — Mobile App UX Design | Mustafa Kota" />
+  <meta name="twitter:title" content="Unroll, see what your subscriptions really cost" />
   <meta name="twitter:description"
-    content="Mobile UI/UX case study exploring user research, expense clarity, and mindful subscription management." />
-  <meta name="twitter:image" content="https://www.mustafakota.site/Unroll1%20(3).png" />
+    content="A subscription tracker concept shaped by research with 50+ people. No bank details needed." />
+  <meta name="twitter:image" content="https://www.mustafakota.site/share/unroll.jpg" />
 
   <!-- Inter & Clash Display Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,6 +56,8 @@
 
   <!-- Case Study Stylesheet -->
   <link rel="stylesheet" href="/src/styles/case-study.css" />
+  <link rel="stylesheet" href="/src/styles/story.css" />
+  <script type="module" src="/src/story/unroll.js"></script>
 
   <!-- Structured Data: Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -82,10 +90,11 @@
       {
         "@type": "Article",
         "@id": "https://www.mustafakota.site/work/unroll/#article",
-        "headline": "Unroll Case Study — Subscription Management Mobile App UX",
-        "description": "User research and interface design case study for a privacy-first subscription tracking mobile app.",
+        "headline": "Unroll: Subscription App UX Case Study",
+        "description": "UX case study on Unroll, a privacy-first subscription tracking app concept shaped by research with 50+ people. No bank details needed.",
         "author": {
           "@type": "Person",
+          "@id": "https://www.mustafakota.site/#person",
           "name": "Mustafa Kota",
           "url": "https://www.mustafakota.site/"
         },
@@ -95,9 +104,10 @@
           "url": "https://www.mustafakota.site/"
         },
         "mainEntityOfPage": "https://www.mustafakota.site/work/unroll/",
-        "image": "https://www.mustafakota.site/Unroll1%20(3).png",
+        "image": "https://www.mustafakota.site/share/unroll.jpg",
         "datePublished": "2025-11-20",
-        "keywords": ["Mobile UX Design", "User Research", "Subscription Tracker", "Figma Prototype", "Fintech UX"]
+        "dateModified": "2026-12-28",
+        "keywords": ["UX Design", "User Research", "Subscription Tracker", "Figma Prototype", "Fintech UX"]
       }
     ]
   }
@@ -113,7 +123,7 @@
   </script>
 </head>
 
-<body class="case-study-page">
+<body class="case-study-page is-story" id="top">
   <!-- Top Navigation Header -->
   <header class="cs-header">
     <a href="/" class="cs-logo" aria-label="Mustafa Kota Homepage">Mustafa.</a>
@@ -135,138 +145,162 @@
     <span class="current">Unroll</span>
   </nav>
 
-  <!-- Main Article Container -->
-  <main class="cs-main">
-    <!-- Hero Header -->
-    <header class="cs-hero">
-      <span class="cs-badge">Mobile App UX • User Research &amp; Prototyping</span>
-      <h1 class="cs-title">Unroll — Mindful Subscription Tracking &amp; Expense Clarity</h1>
-      <p class="cs-lead">
-        Designed from user research involving 50+ participants, Unroll provides financial visibility and timely renewal alerts without requiring sensitive bank credential integration.
-      </p>
-
-      <!-- Metadata Grid -->
-      <div class="cs-meta-grid">
-        <div class="cs-meta-item">
-          <h4>My Role</h4>
-          <p>User Research &amp; Mobile UI/UX Design</p>
-        </div>
-        <div class="cs-meta-item">
-          <h4>Research Scope</h4>
-          <p>50+ User Survey, Interviews &amp; Persona Mapping</p>
-        </div>
-        <div class="cs-meta-item">
-          <h4>Platform</h4>
-          <p>iOS / Mobile App Experience (Figma)</p>
-        </div>
-        <div class="cs-meta-item">
-          <h4>Figma Prototype</h4>
-          <a href="https://www.figma.com/proto/Gx43ZcFUbAbka9u5l60c6B/Unroll?node-id=1-12&amp;p=f&amp;viewport=555%2C4562%2C0.05&amp;t=8MxToQUY9QR5OPIt-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=1%3A12&amp;page-id=0%3A1" target="_blank" rel="noopener noreferrer">Open Figma Prototype ↗</a>
-        </div>
-      </div>
+  <main>
+    <header class="story-top">
+      <h1>Unroll: what your subscriptions really cost</h1>
+      <p>Small payments are easy to forget. Unroll puts them in one list and shows what they add up to, without asking for your bank login.</p>
+      <dl class="story-facts">
+        <div><dt>My role</dt><dd>User research and app design</dd></div>
+        <div><dt>Research</dt><dd>Surveys and interviews, 50+ people</dd></div>
+        <div><dt>Type</dt><dd>App concept, designed in Figma</dd></div>
+        <div><dt>Prototype</dt><dd><a href="https://www.figma.com/proto/Gx43ZcFUbAbka9u5l60c6B/Unroll?node-id=1-12&amp;p=f&amp;viewport=555%2C4562%2C0.05&amp;t=8MxToQUY9QR5OPIt-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=1%3A12&amp;page-id=0%3A1" target="_blank" rel="noopener noreferrer">Open in Figma</a></dd></div>
+      </dl>
     </header>
 
-    <!-- Primary Interface Preview -->
-    <div class="cs-window" style="max-width: 600px; margin: 40px auto 60px;">
-      <div class="cs-window-bar">
-        <div class="cs-dots">
-          <span class="cs-dot red"></span>
-          <span class="cs-dot yellow"></span>
-          <span class="cs-dot green"></span>
+    <section class="scene" aria-label="Small payments adding up">
+      <div class="scene-stage">
+        <canvas aria-hidden="true"></canvas>
+        <div class="scene-lines">
+          <p class="scene-line">Each one feels small.</p>
+          <p class="scene-line">Then you keep unrolling.</p>
+          <p class="scene-line">That’s a lot for one year.</p>
         </div>
-        <div class="cs-pill">Unroll — Mobile App Home &amp; Renewal Feed</div>
+        <div class="receipt">
+          <p class="receipt-top">Four subscriptions</p>
+          <dl>
+            <div><dt>Netflix Premium</dt><dd>₹1,669</dd></div>
+            <div><dt>Spotify Duo</dt><dd>₹1,252</dd></div>
+            <div><dt>Adobe Creative Cloud</dt><dd>₹4,592</dd></div>
+            <div><dt>Amazon Prime <small>₹11,607 a year, shown per month</small></dt><dd>₹967</dd></div>
+            <div class="receipt-sum"><dt>Every month</dt><dd>₹8,480</dd></div>
+            <div class="receipt-year"><dt>In a year</dt><dd>₹1,01,757</dd></div>
+          </dl>
+        </div>
+        <span class="receipt-roll" aria-hidden="true"></span>
+        <p class="story-note">Sample prices from the design.</p>
       </div>
-      <img src="/Unroll1 (3).png" alt="Unroll subscription tracking mobile app screen showing active subscriptions, monthly totals, and renewal alerts" loading="eager" />
-    </div>
-    <p class="cs-caption">Fig 4.1 — Unroll subscription dashboard prioritizing total monthly spend, renewal timeline, and trial alert statuses.</p>
+    </section>
 
-    <!-- Deep Dive Article Content -->
-    <article class="cs-article">
-      <!-- Section 1 -->
-      <section class="cs-section">
-        <h2>01. Background &amp; Research Discovery</h2>
-        <p>
-          The average modern smartphone user subscribes to between 6 and 14 recurring digital services across entertainment (Netflix, Spotify), storage (iCloud, Google One), productivity tools, and health apps. While each service costs a modest recurring fee, cumulative costs silently drain monthly savings.
-        </p>
-        <p>
-          To uncover the true emotional and practical hurdles of subscription tracking, I conducted surveys and user interviews with over 50 digital consumers:
-        </p>
-        <div class="cs-workflow-grid">
-          <div class="cs-card">
-            <div class="cs-card-num">INSIGHT 01</div>
-            <h4>Unintentional Trial Renewals</h4>
-            <p>Participants consistently reported recurring charges from forgotten free trials because expiration notices were easily lost in email clutter.</p>
-          </div>
-          <div class="cs-card">
-            <div class="cs-card-num">INSIGHT 02</div>
-            <h4>Banking Privacy Hesitation</h4>
-            <p>Users expressed strong hesitation when asked to connect sensitive primary bank credentials to third-party budgeting apps, citing security and privacy concerns.</p>
-          </div>
-          <div class="cs-card">
-            <div class="cs-card-num">INSIGHT 03</div>
-            <h4>Spreadsheet Fatigue</h4>
-            <p>Users who attempted manual spreadsheet tracking routinely abandoned it within weeks due to the friction of logging recurring entries on mobile devices.</p>
-          </div>
-        </div>
-      </section>
+    <section class="story-part">
+      <h2>What 50 people told me</h2>
+      <p>I ran surveys and interviews with more than 50 people. The same three things kept coming up.</p>
+      <ul class="story-problems">
+        <li><strong>Free trials turn into bills</strong>The reminder gets lost in email, and the payment goes through.</li>
+        <li><strong>A bank login feels like too much</strong>People didn’t trust a new app with their main account.</li>
+        <li><strong>Spreadsheets don’t last</strong>Some people had tried one, and gave up within weeks.</li>
+      </ul>
+    </section>
 
-      <!-- Section 2: Supporting Screenshot 1 -->
-      <div class="cs-window" style="max-width: 600px; margin: 40px auto 60px;">
-        <div class="cs-window-bar">
-          <div class="cs-dots">
-            <span class="cs-dot red"></span>
-            <span class="cs-dot yellow"></span>
-            <span class="cs-dot green"></span>
-          </div>
-          <div class="cs-pill">Unroll — Add Subscription &amp; Quick Catalog</div>
-        </div>
-        <img src="/Unroll1 (2).png" alt="Unroll add subscription screen featuring quick presets for major services and customizable billing cycles" loading="lazy" />
-      </div>
-      <p class="cs-caption">Fig 4.2 — 10-second subscription addition using pre-filled service icons, standard tiers, and reminder preferences.</p>
-
-      <!-- Section 3 -->
-      <section class="cs-section">
-        <h2>02. Key Interaction Design Decisions</h2>
-        <ul>
-          <li><strong>Zero Banking Integration Required:</strong> Completely eliminated financial credential anxiety. Users select services from a smart icon catalog with pre-filled default prices and standard renewal cycles.</li>
-          <li><strong>Proactive 3-Day &amp; 1-Day Trial Alerts:</strong> Configurable notifications that arrive with sufficient lead time to cancel before payment gateways execute automatic renewals.</li>
-          <li><strong>Visual Monthly Burn vs. Annual Reality:</strong> Toggling between monthly and annual projections helps users recognize the real cumulative cost of dormant services.</li>
-          <li><strong>1-Tap Cancellation Direct Links:</strong> Each service card provides deep links directly to the service's account cancellation page, eliminating convoluted account setting searches.</li>
+    <section class="story-part">
+      <h2>One list, no bank login</h2>
+      <p>You add each service yourself. It takes a little effort once, and your bank details stay with you.</p>
+      <div class="tour">
+        <ul class="tour-list">
+          <li>
+            <button type="button" data-area="440 425 1400 410" aria-pressed="true">
+              <strong>Everything in one place</strong>
+              Name, price and status sit in one row, so you can read it like a bill.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="905 350 400 590" aria-pressed="false">
+              <strong>Monthly or yearly</strong>
+              Yearly payments are the ones people forget, so the cycle is always shown.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="440 862 1400 88" aria-pressed="false">
+              <strong>Active or paused</strong>
+              A paused service stays on the list, so you remember it’s there.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="1628 231 191 62" aria-pressed="false">
+              <strong>Add it by hand</strong>
+              One button. No account to connect.
+            </button>
+          </li>
         </ul>
-      </section>
-
-      <!-- Section 4: Supporting Screenshot 2 -->
-      <div class="cs-window" style="max-width: 600px; margin: 40px auto 60px;">
-        <div class="cs-window-bar">
-          <div class="cs-dots">
-            <span class="cs-dot red"></span>
-            <span class="cs-dot yellow"></span>
-            <span class="cs-dot green"></span>
-          </div>
-          <div class="cs-pill">Unroll — Subscription Details &amp; Cancellation Guide</div>
+        <div class="tour-view">
+          <img src="/shots/unroll-2.webp" width="1920" height="1080" alt="The Unroll wallet screen listing five subscriptions with amount, billing cycle and status" loading="lazy" />
+          <span class="tour-frame" aria-hidden="true"></span>
         </div>
-        <img src="/Unroll1 (1).png" alt="Unroll detailed subscription inspection view with direct cancel guide and payment history" loading="lazy" />
       </div>
-      <p class="cs-caption">Fig 4.3 — Detailed card view displaying historical spending and direct cancellation instructions.</p>
+    </section>
 
-      <!-- Section 5 -->
-      <section class="cs-section">
-        <h2>03. Reflection &amp; Design Lessons</h2>
-        <p>
-          Unroll strengthened my conviction that user privacy and convenience do not have to be mutually exclusive. By avoiding invasive automated bank scraping and instead focusing on frictionless manual logging and intelligent defaults, we created an experience that users genuinely trust and enjoy using.
-        </p>
-      </section>
-    </article>
+    <section class="story-part">
+      <h2>What would you cut?</h2>
+      <p>Tick the ones you could live without.</p>
+      <div class="talk is-cut" hidden>
+        <ul class="talk-tasks">
+          <li class="talk-task"><label><input type="checkbox" value="20030.04" /><span><b>Netflix Premium</b><small>₹1,669.17 a month</small></span></label></li>
+          <li class="talk-task"><label><input type="checkbox" value="15020.04" /><span><b>Spotify Duo</b><small>₹1,251.67 a month</small></span></label></li>
+          <li class="talk-task"><label><input type="checkbox" value="55100.04" /><span><b>Adobe Creative Cloud</b><small>₹4,591.67 a month</small></span></label></li>
+          <li class="talk-task"><label><input type="checkbox" value="11606.50" /><span><b>Amazon Prime</b><small>₹11,606.50 a year</small></span></label></li>
+          <li class="talk-task"><label><input type="checkbox" value="11973.84" /><span><b>NordVPN</b><small>₹997.82 a month</small></span></label></li>
+        </ul>
+        <div class="talk-side">
+          <div aria-live="polite">
+            <p class="talk-title">You’d save in a year</p>
+            <p class="cut-year"></p>
+          </div>
+          <div>
+            <p class="talk-score">Every month <b class="cut-month"></b></p>
+            <div class="talk-bar" aria-hidden="true"><span></span></div>
+          </div>
+        </div>
+      </div>
+      <p class="story-note" style="margin-top: 20px;">A small copy of the app’s Savings screen, made for this page.</p>
+    </section>
 
+    <section class="story-part">
+      <h2>The big number comes first</h2>
+      <p>When you open the app, you see the total before anything else.</p>
+      <div class="tour">
+        <ul class="tour-list">
+          <li>
+            <button type="button" data-area="421 186 445 223" aria-pressed="true">
+              <strong>What it costs now</strong>
+              The monthly total is the first thing on the screen.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="1395 186 445 223" aria-pressed="false">
+              <strong>What you could save</strong>
+              Next to the cost there’s a way out: services you may not need.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="421 451 932 498" aria-pressed="false">
+              <strong>Is it growing?</strong>
+              Six months in one line. You can see it creep up.
+            </button>
+          </li>
+        </ul>
+        <div class="tour-view">
+          <img src="/shots/unroll-1.webp" width="1920" height="1080" alt="The Unroll dashboard with monthly total, active services, possible savings and a spending chart" loading="lazy" />
+          <span class="tour-frame" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-part is-end">
+      <h2>Easy and private</h2>
+      <p>Unroll made me more sure that an app can be simple to use and still keep your private details private.</p>
+      <a href="https://www.figma.com/proto/Gx43ZcFUbAbka9u5l60c6B/Unroll?node-id=1-12&amp;p=f&amp;viewport=555%2C4562%2C0.05&amp;t=8MxToQUY9QR5OPIt-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=1%3A12&amp;page-id=0%3A1" target="_blank" rel="noopener noreferrer" class="cs-primary-cta">Open the Figma prototype ↗</a>
+    </section>
+
+    <div class="cs-main">
     <!-- Case Study Footer & Action Navigation -->
     <footer class="cs-footer">
       <div class="cs-footer-cta">
-        <h3>Designing a user-centered mobile app or web platform?</h3>
-        <p>I bring empirical research, clear wireframes, and polished UI design to every stage of product development.</p>
+        <h3>Have an app idea that needs research?</h3>
+        <p>I can talk to the people who’d use it first, then design it around what they say. <a href="/services/saas-design/">See how I design products</a>.</p>
         <a href="mailto:mustafakota88@gmail.com?subject=Mobile%20App%20Design%20Inquiry" class="cs-primary-cta">
           Let's Work Together
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
         </a>
+        <!--whatsapp: Hi Mustafa, I saw your Unroll project. I have an app idea.-->
       </div>
 
       <nav class="cs-project-nav" aria-label="Project Navigation">
@@ -274,13 +308,16 @@
           ← Previous Case Study
           <strong>Dayora Productivity App</strong>
         </a>
-        <a href="/work/aluxsystem/" style="text-align: right;">
+        <a href="/work/wanderease/" style="text-align: right;">
           Next Case Study →
-          <strong>ALUXSYSTEM SaaS ERP</strong>
+          <strong>WanderEase Travel App</strong>
         </a>
       </nav>
     </footer>
+    </div>
   </main>
+
+  <!--footer-->
 </body>
 
 </html>

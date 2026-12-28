@@ -1,10 +1,31 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { navigationData } from '../../data/navigationData'
+import ThemeToggle from '../../features/theme/ThemeToggle'
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const menuButton = useRef(null)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.35)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKeyDown = (e) => {
+      if (e.key !== 'Escape') return
+      setMenuOpen(false)
+      menuButton.current?.focus()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
 
   const handleScroll = (e, targetId) => {
     e.preventDefault()
@@ -21,7 +42,7 @@ export default function Navbar() {
 
   return (
     <motion.header
-      className="nav-header"
+      className={`nav-header${scrolled ? ' is-scrolled' : ''}`}
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 1, ease: 'power3.out', delay: 0.5 }}
@@ -48,6 +69,7 @@ export default function Navbar() {
           fontSize: '1.5rem',
           fontFamily: "'Clash Display', sans-serif",
           fontWeight: 600,
+          padding: '8px 0',
           zIndex: 101
         }}
       >
@@ -58,7 +80,7 @@ export default function Navbar() {
       <nav
         className="glass-panel desktop-nav"
         style={{
-          padding: '12px 32px',
+          padding: '0 32px',
           display: 'flex',
           gap: '32px'
         }}
@@ -70,6 +92,7 @@ export default function Navbar() {
             href={link.href}
             onClick={(e) => handleScroll(e, link.href)}
             style={{
+              padding: '12px 0',
               fontSize: '0.875rem',
               fontWeight: 500,
               color: 'var(--text-primary)',
@@ -81,14 +104,9 @@ export default function Navbar() {
         ))}
       </nav>
 
-      {/* Right Controls: Resume & Mobile Hamburger */}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '14px'
-        }}
-      >
+      {/* Right Controls: Theme, Resume & Mobile Hamburger */}
+      <div className="nav-side">
+        <ThemeToggle />
         <a
           className="resume-btn"
           href={navigationData.resumeUrl}
@@ -97,8 +115,8 @@ export default function Navbar() {
           style={{
             padding: '10px 20px',
             borderRadius: '999px',
-            background: 'white',
-            color: 'black',
+            background: 'var(--solid)',
+            color: 'var(--on-solid)',
             fontSize: '0.875rem',
             fontWeight: 600,
             textDecoration: 'none',
@@ -114,15 +132,19 @@ export default function Navbar() {
 
         {/* Mobile Hamburger Toggle Button */}
         <button
+          ref={menuButton}
+          type="button"
           className="mobile-menu-btn"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? 'Close Menu' : 'Open Menu'}
           style={{
             width: '42px',
             height: '42px',
             borderRadius: '50%',
-            background: 'rgba(255, 255, 255, 0.08)',
-            border: '1px solid rgba(255, 255, 255, 0.15)',
+            background: 'rgb(var(--ink) / 0.08)',
+            border: '1px solid rgb(var(--ink) / 0.15)',
             color: 'var(--text-primary)',
             cursor: 'pointer',
             zIndex: 102
@@ -136,6 +158,7 @@ export default function Navbar() {
       <AnimatePresence>
         {menuOpen && (
           <motion.nav
+            id="mobile-menu"
             initial={{ opacity: 0, y: -20, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.98 }}
@@ -151,9 +174,9 @@ export default function Navbar() {
               flexDirection: 'column',
               gap: '18px',
               zIndex: 99,
-              background: 'rgba(15, 15, 18, 0.96)',
+              background: 'var(--sheet)',
               backdropFilter: 'blur(20px)',
-              border: '1px solid rgba(255, 255, 255, 0.12)',
+              border: '1px solid rgb(var(--ink) / 0.12)',
               borderRadius: '20px'
             }}
             aria-label="Mobile Navigation"

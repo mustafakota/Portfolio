@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shoewave: Shoe Shopping App UI Case Study | Mustafa Kota</title>
+  <meta name="description"
+    content="UI design case study on Shoewave, an e-commerce app concept for a modern shoe brand that makes browsing and buying simple. Designed in Figma." />
+  <link rel="canonical" href="https://www.mustafakota.site/work/shoewave/" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="Mustafa Kota" />
+  <meta name="theme-color" content="#0d0d0e" />
+  <!-- The visitor's theme, set before anything is drawn. Dark unless they chose light. -->
+  <script>
+    try { if (localStorage.getItem('theme') === 'light') { document.documentElement.dataset.theme = 'light'; document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#f0f0f2') } } catch { /* storage blocked: stay dark */ }
+  </script>
+
+  <!-- Favicon References -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Mustafa Kota" />
+  <meta property="og:title" content="Shoewave, a shoe shop with room to breathe" />
+  <meta property="og:description"
+    content="A shopping app concept that keeps browsing and buying simple." />
+  <meta property="og:url" content="https://www.mustafakota.site/work/shoewave/" />
+  <meta property="og:image" content="https://www.mustafakota.site/share/shoewave.jpg" />
+  <meta property="og:image:secure_url" content="https://www.mustafakota.site/share/shoewave.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A shoe shop with room to breathe: unlaced leather opening to show a boot" />
+
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Shoewave, a shoe shop with room to breathe" />
+  <meta name="twitter:description"
+    content="A shopping app concept that keeps browsing and buying simple." />
+  <meta name="twitter:image" content="https://www.mustafakota.site/share/shoewave.jpg" />
+
+  <!-- Inter & Clash Display Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="dns-prefetch" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet">
+
+  <!-- Case Study Stylesheet -->
+  <link rel="stylesheet" href="/src/styles/case-study.css" />
+  <link rel="stylesheet" href="/src/styles/story.css" />
+  <script type="module" src="/src/story/shoewave.js"></script>
+
+  <!-- Structured Data: Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.mustafakota.site/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Selected Works",
+            "item": "https://www.mustafakota.site/#projects"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Shoewave Case Study",
+            "item": "https://www.mustafakota.site/work/shoewave/"
+          }
+        ]
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.mustafakota.site/work/shoewave/#article",
+        "headline": "Shoewave: Shoe Shopping App UI Case Study",
+        "description": "UI design case study on Shoewave, an e-commerce app concept for a modern shoe brand that makes browsing and buying simple. Designed in Figma.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.mustafakota.site/#person",
+          "name": "Mustafa Kota",
+          "url": "https://www.mustafakota.site/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Mustafa Kota",
+          "url": "https://www.mustafakota.site/"
+        },
+        "mainEntityOfPage": "https://www.mustafakota.site/work/shoewave/",
+        "image": "https://www.mustafakota.site/share/shoewave.jpg",
+        "keywords": ["E-commerce App Design", "Mobile UI Design", "UI/UX Case Study", "Figma Prototype"]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0PCWCNNVTW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-0PCWCNNVTW');
+  </script>
+</head>
+
+<body class="case-study-page is-story" id="top">
+  <!-- Top Navigation Header -->
+  <header class="cs-header">
+    <a href="/" class="cs-logo" aria-label="Mustafa Kota Homepage">Mustafa.</a>
+    <div class="cs-nav-actions">
+      <a href="/#projects" class="cs-back-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        Back to Portfolio
+      </a>
+      <a href="mailto:mustafakota88@gmail.com?subject=Shoewave%20Inquiry" class="cs-contact-btn">Get in Touch</a>
+    </div>
+  </header>
+
+  <!-- Breadcrumbs -->
+  <nav class="cs-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="sep">/</span>
+    <a href="/#projects">Selected Works</a>
+    <span class="sep">/</span>
+    <span class="current">Shoewave</span>
+  </nav>
+
+  <main>
+    <header class="story-top">
+      <h1>Shoewave: a shoe shop with room to breathe</h1>
+      <p>A shopping app concept for a shoe brand that wants to feel classy and still be easy to use.</p>
+      <dl class="story-facts">
+        <div><dt>My role</dt><dd>Shopping app design</dd></div>
+        <div><dt>Type</dt><dd>Online shop concept</dd></div>
+        <div><dt>Tools</dt><dd>Figma</dd></div>
+        <div><dt>Prototype</dt><dd><a href="https://www.figma.com/proto/ITPbs0djHitXeLaJbBRe0L/Shoewave?node-id=36-6&amp;page-id=0%3A1&amp;starting-point-node-id=7%3A9&amp;t=QWMsiVPFri6CaTgl-1" target="_blank" rel="noopener noreferrer">Open in Figma</a></dd></div>
+      </dl>
+    </header>
+
+    <section class="scene" aria-label="A boot that comes undone">
+      <div class="scene-stage">
+        <div class="scene-lines">
+          <p class="scene-line">Shopping apps can feel tight.</p>
+          <p class="scene-line">So I loosened this one.</p>
+          <p class="scene-line">The shoe comes first.</p>
+        </div>
+        <div class="boot">
+          <img src="/shots/shoewave-home.webp" width="440" height="956" alt="Shoewave welcome screen with a brown leather boot and a Get Started button" />
+          <span class="leather" aria-hidden="true"></span>
+          <span class="leather" aria-hidden="true"></span>
+        </div>
+        <canvas aria-hidden="true"></canvas>
+      </div>
+    </section>
+
+    <section class="story-part proto" style="--screen: #e6e1cf">
+      <div>
+        <h2>Go and find the boots</h2>
+        <p>These are the real screens. Tap where the ring is.</p>
+        <p class="proto-says" aria-live="polite"></p>
+        <p class="story-note">A short version made for this page.</p>
+      </div>
+      <div class="proto-phone">
+        <div class="proto-screen" data-says="One boot, the brand name and a clear offer.">
+          <img src="/shots/shoewave-home.webp" width="440" height="956" alt="Welcome screen" loading="lazy" />
+          <button type="button" class="is-next" data-go="1" aria-label="Get started" style="left: 23.6%; top: 87.8%; width: 52.7%; height: 4.6%"></button>
+        </div>
+        <div class="proto-screen" data-says="The boots are under Most Popular. Tap them.">
+          <img src="/shots/shoewave-browse.webp" width="440" height="956" alt="Browse screen" loading="lazy" />
+          <button type="button" class="is-next" data-go="2" aria-label="Open the brown boots" style="left: 6.4%; top: 75.9%; width: 40.0%; height: 16.9%"></button>
+        </div>
+        <div class="proto-screen" data-says="Photo, price, size and colour, all without scrolling.">
+          <img src="/shots/shoewave-product.webp" width="440" height="732" alt="Product page" loading="lazy" />
+          <button type="button" class="is-next" data-go="1" aria-label="Back to browsing" style="left: 1.4%; top: 7.1%; width: 10.0%; height: 6.0%"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-part">
+      <h2>A shop you can walk through</h2>
+      <p>The browse screen goes from “I know my style” to “show me something nice”.</p>
+      <div class="tour is-phone" style="--ratio: 440 / 956">
+        <ul class="tour-list">
+          <li>
+            <button type="button" data-area="14 336 406 38" aria-pressed="true">
+              <strong>Pick a style</strong>
+              Casuals, Sports, Sneakers and Loafers sit near the top.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="10 402 420 272" aria-pressed="false">
+              <strong>Catch a deal</strong>
+              The flash sale shows the time left and the price together.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="10 676 420 210" aria-pressed="false">
+              <strong>See what others like</strong>
+              Popular shoes, with large photos.
+            </button>
+          </li>
+        </ul>
+        <div class="tour-view">
+          <img src="/shots/shoewave-browse.webp" width="440" height="956" alt="Shoewave browse screen" loading="lazy" />
+          <span class="tour-frame" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-part">
+      <h2>What you check before buying</h2>
+      <p>Everything on the product page follows the order people look at things.</p>
+      <div class="tour is-phone" style="--ratio: 440 / 732">
+        <ul class="tour-list">
+          <li>
+            <button type="button" data-area="10 100 420 345" aria-pressed="true">
+              <strong>First, the shoe</strong>
+              The photo fills the top half, on a quiet background.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="9 464 424 78" aria-pressed="false">
+              <strong>Then, is it worth it?</strong>
+              Name, rating and price in one glance.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="9 568 246 68" aria-pressed="false">
+              <strong>Do they have my size?</strong>
+              Sizes are buttons you tap, not a hidden menu.
+            </button>
+          </li>
+          <li>
+            <button type="button" data-area="9 650 196 64" aria-pressed="false">
+              <strong>And my colour?</strong>
+              Colours are shown as colours, not as names.
+            </button>
+          </li>
+        </ul>
+        <div class="tour-view">
+          <img src="/shots/shoewave-product.webp" width="440" height="732" alt="Shoewave product page for leather boots" loading="lazy" />
+          <span class="tour-frame" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-part">
+      <h2>The colours come from the boot</h2>
+      <p>Sand and dark brown are taken from the leather, so the app and the product feel like one brand.</p>
+    </section>
+
+    <section class="story-part is-end">
+      <h2>What I learned</h2>
+      <p>A shop can feel classy and still be easy to understand. It mostly comes down to leaving things out.</p>
+      <a href="https://www.figma.com/proto/ITPbs0djHitXeLaJbBRe0L/Shoewave?node-id=36-6&amp;page-id=0%3A1&amp;starting-point-node-id=7%3A9&amp;t=QWMsiVPFri6CaTgl-1" target="_blank" rel="noopener noreferrer" class="cs-primary-cta">Open the Figma prototype ↗</a>
+    </section>
+
+    <div class="cs-main">
+    <!-- Case Study Footer & Action Navigation -->
+    <footer class="cs-footer">
+      <div class="cs-footer-cta">
+        <h3>Building an online store or shopping app?</h3>
+        <p>Tell me what you have in mind and we can work out the screens together. <a href="/services/saas-design/">See how I design products</a>.</p>
+        <a href="mailto:mustafakota88@gmail.com?subject=App%20Design%20Inquiry" class="cs-primary-cta">
+          Let's Work Together
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <!--whatsapp: Hi Mustafa, I saw your Shoewave project. I have a shop or app in mind.-->
+      </div>
+
+      <nav class="cs-project-nav" aria-label="Project Navigation">
+        <a href="/work/wanderease/">
+          ← Previous Case Study
+          <strong>WanderEase Travel App</strong>
+        </a>
+        <a href="/work/diamond-fibre/" style="text-align: right;">
+          Next Case Study →
+          <strong>Diamond Fibre Brand Website</strong>
+        </a>
+      </nav>
+    </footer>
+    </div>
+  </main>
+
+  <!--footer-->
+</body>
+
+</html>

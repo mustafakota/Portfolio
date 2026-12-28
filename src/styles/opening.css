@@ -1,0 +1,487 @@
+/* ==========================================================================
+   OPENING
+   Layers, back to front: portrait, name, 3D strand, copy, rest of the page.
+   ========================================================================== */
+
+.knot-stage {
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.page-content {
+  position: relative;
+  z-index: 4;
+}
+
+.opening {
+  --signal: #ff6a35;
+  --pw: clamp(200px, min(27vw, 38svh), 390px);
+  --ph: calc(var(--pw) * 1.3);
+
+  min-height: 100svh;
+  padding: 104px 7vw 44px;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 28px;
+  overflow: clip;
+  text-shadow: none;
+}
+
+.opening-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+/* Portrait */
+.opening-portrait {
+  width: var(--pw);
+  height: var(--ph);
+  border-radius: calc(var(--pw) / 2) calc(var(--pw) / 2) 20px 20px;
+  overflow: hidden;
+  background: #17171a;
+}
+
+.opening-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.72);
+  transform: scale(1.06);
+  transition: filter 1.4s ease 0.5s, transform 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
+  user-select: none;
+}
+
+.is-solved .opening-portrait img {
+  filter: brightness(1.12);
+  transform: scale(1);
+}
+
+.is-flat .opening-portrait {
+  box-shadow: 0 0 0 5px #2a2a2e;
+}
+
+/* Name */
+.opening-name {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: calc(50% + var(--ph) * 0.25);
+  transform: translate(-50%, -50%);
+  font-size: min(15.6vw, 33svh);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.opening-role {
+  position: absolute;
+  left: 0.05em;
+  bottom: calc(100% - 0.06em);
+  font-family: var(--font-body);
+  font-size: clamp(0.9rem, 1.3vw, 1.2rem);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.3;
+  color: var(--text-secondary);
+  opacity: 0;
+}
+
+.opening-word {
+  position: relative;
+  display: flex;
+}
+
+.opening-letter {
+  display: inline-block;
+  opacity: 0;
+  will-change: transform;
+}
+
+/* Alignment guides, shown only while the letters fall into line */
+.opening-guide {
+  position: absolute;
+  left: -50vw;
+  right: -50vw;
+  height: 1px;
+  background: var(--signal);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.opening-guide.is-cap {
+  top: 0.15em;
+  transform-origin: left;
+}
+
+.opening-guide.is-base {
+  bottom: 0.15em;
+  transform-origin: right;
+}
+
+.opening-off {
+  position: absolute;
+  right: 0.02em;
+  bottom: calc(100% - 0.15em + 8px);
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--signal);
+  color: #0d0d0e;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+}
+
+/* Copy */
+.opening-copy {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 32px;
+}
+
+.opening-rise {
+  opacity: 0;
+}
+
+.opening-headline {
+  max-width: 17em;
+  font-size: clamp(1.35rem, 2vw, 1.95rem);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.005em;
+  word-spacing: 0.06em;
+  text-wrap: balance;
+}
+
+.opening-headline span {
+  color: var(--text-secondary);
+}
+
+.opening-toggle-wrap {
+  width: 15.5rem;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.opening-caption {
+  min-height: 2.9em;
+  display: grid;
+  align-items: end;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.opening-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 20px 0 16px;
+  border: 1px solid rgb(var(--ink) / 0.22);
+  border-radius: 999px;
+  background: rgb(var(--paper) / 0.72);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.opening-toggle:hover {
+  border-color: var(--signal);
+}
+
+.opening-toggle svg path {
+  stroke: var(--signal);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 0.4s ease;
+}
+
+/* Drawn in a 100-unit box and scaled down, so the stroke is scaled up to match */
+.opening-toggle svg .is-knot {
+  stroke-width: 6.5;
+}
+
+.opening-toggle .is-arch,
+.is-solved .opening-toggle .is-knot {
+  opacity: 0;
+}
+
+.is-solved .opening-toggle .is-arch {
+  opacity: 1;
+}
+
+.opening-side {
+  grid-column: -2;
+  justify-self: end;
+  max-width: 22rem;
+}
+
+.opening-side p {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.opening-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.opening-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 21px;
+  border: 1px solid rgb(var(--ink) / 0.22);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.opening-actions a:hover {
+  background: rgb(var(--ink) / 0.1);
+}
+
+.opening-actions a.is-primary {
+  border-color: var(--text-primary);
+  background: var(--text-primary);
+  color: var(--bg-color);
+}
+
+.opening-actions a.is-primary:hover {
+  background: var(--solid-hover);
+}
+
+.opening :is(a, button):focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+/* Light: the letters invert whatever is behind them, so they are dark on the page
+   and turn white exactly where they cross the photo. The colours below are the
+   opposites of what should be seen. */
+[data-theme='light'] .opening-name {
+  mix-blend-mode: difference;
+  color: #e4e4e6;
+}
+
+[data-theme='light'] .opening-role {
+  color: #9b9b98;
+}
+
+[data-theme='light'] .opening-guide {
+  background: #0f6dae;
+}
+
+[data-theme='light'] .opening-off {
+  background: #0f6dae;
+  color: #e3e3e4;
+}
+
+@media (max-width: 900px) {
+  .opening {
+    --pw: clamp(190px, min(58vw, 35svh), 330px);
+    padding: 96px 5vw 48px;
+    gap: 24px;
+  }
+
+  .opening-stage {
+    min-height: calc(var(--ph) + 72px);
+    align-items: start;
+  }
+
+  /* Below the portrait, clear of the frame */
+  .opening-role {
+    left: 50%;
+    bottom: auto;
+    top: calc(50% + var(--ph) * 0.25 + 24px);
+    translate: -50% 0;
+    font-size: 1rem;
+  }
+
+  .opening-name {
+    top: calc(var(--ph) * 0.75);
+    font-size: min(17vw, 20svh);
+  }
+
+  .opening-copy {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 28px;
+    text-align: center;
+  }
+
+  .opening-toggle-wrap {
+    order: -1;
+    width: auto;
+  }
+
+  .opening-caption {
+    min-height: 0;
+  }
+
+  .opening-headline {
+    font-size: clamp(1.5rem, 6.2vw, 2.1rem);
+  }
+
+  .opening-side {
+    grid-column: auto;
+    justify-self: center;
+  }
+
+  .opening-actions {
+    justify-content: center;
+  }
+}
+
+/* Loader */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: grid;
+  place-items: center;
+}
+
+.loader-panel {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50.5%;
+  background: var(--bg-color);
+}
+
+.loader-panel.is-top {
+  top: 0;
+}
+
+.loader-panel.is-bottom {
+  bottom: 0;
+}
+
+/* The graphics chip pauses the first time it draws a soft shadow around rounded
+   corners. This one is too faint to see, and gets that over with behind the loader
+   instead of on the way into the projects. */
+.loader-warmup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 420px;
+  height: 260px;
+  margin: -130px 0 0 -210px;
+  border-radius: 16px;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.03);
+}
+
+/* A window onto a sheet of 8 by 6 pictures: the sheet slides along one row at a time.
+   Only `transform` moves, so the browser can play this while the page is busy. */
+.loader-knot {
+  --size: 96px;
+
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  overflow: hidden;
+}
+
+.loader-rows,
+.loader-sheet {
+  display: block;
+  width: calc(var(--size) * 8);
+  height: calc(var(--size) * 6);
+  will-change: transform;
+}
+
+.loader-rows {
+  animation: loader-rows 1.02s steps(6, jump-none) both;
+}
+
+.loader-sheet {
+  fill: none;
+  stroke: var(--text-primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  animation: loader-row 0.17s steps(8, jump-none) 6 both;
+}
+
+/* Both stop on the last picture, the finished knot */
+@keyframes loader-rows {
+  to {
+    transform: translateY(-83.3333%);
+  }
+}
+
+@keyframes loader-row {
+  to {
+    transform: translateX(-87.5%);
+  }
+}
+
+@media (min-width: 1200px) {
+  .loader-knot {
+    --size: 120px;
+  }
+}
+
+/* Cursor */
+.cursor-ring,
+.cursor-dot,
+.cursor-label {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999999999;
+  pointer-events: none;
+}
+
+.cursor-ring {
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  mix-blend-mode: difference;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: #fff;
+  mix-blend-mode: difference;
+}
+
+.cursor-label {
+  padding: 5px 12px;
+  margin: 18px 0 0 18px;
+  border-radius: 999px;
+  background: #ff6a35;
+  color: #0d0d0e;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-shadow: none;
+}

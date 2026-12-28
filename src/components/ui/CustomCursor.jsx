@@ -1,98 +1,70 @@
-import { useState, useEffect } from 'react'
-import { motion } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion'
+import { hasFinePointer, useOpening } from '../../features/hero/openingStore'
 
 export default function CustomCursor() {
-  const [mousePosition, setMousePosition] = useState({ x: -100, y: -100 })
+  const [enabled] = useState(hasFinePointer)
   const [isHovering, setIsHovering] = useState(false)
-  const [isTouchDevice] = useState(() => {
-    if (typeof window === 'undefined') return false
-    return 'ontouchstart' in window || (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0)
-  })
+  const { cursor } = useOpening()
+
+  // Motion values move the cursor without re-rendering React on every mouse move
+  const x = useMotionValue(-100)
+  const y = useMotionValue(-100)
+  const ringX = useSpring(x, { stiffness: 320, damping: 28, mass: 0.5 })
+  const ringY = useSpring(y, { stiffness: 320, damping: 28, mass: 0.5 })
 
   useEffect(() => {
-    if (isTouchDevice) return
-
-    const updateMousePosition = (e) => {
-      setMousePosition({
-        x: e.clientX,
-        y: e.clientY
-      })
+    if (!enabled) return
+    const move = (e) => {
+      x.set(e.clientX)
+      y.set(e.clientY)
     }
-
-    const checkHoverState = (e) => {
-      const target = e.target
-      // Check if hovering over standard interactive elements
-      const isInteractive = target.closest('a, button, input, select, textarea, [data-cursor="hover"]')
-      setIsHovering(!!isInteractive)
+    const over = (e) => {
+      setIsHovering(!!e.target.closest?.('a, button, input, select, textarea, [data-cursor="hover"]'))
     }
-
-    window.addEventListener('mousemove', updateMousePosition)
-    window.addEventListener('mouseover', checkHoverState)
-
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerover', over)
     return () => {
-      window.removeEventListener('mousemove', updateMousePosition)
-      window.removeEventListener('mouseover', checkHoverState)
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerover', over)
     }
-  }, [isTouchDevice])
+  }, [enabled, x, y])
 
-  if (isTouchDevice) return null
+  if (!enabled) return null
+
+  const ringScale = cursor === 'pulling' ? 0.7 : cursor === 'pull' ? 1.7 : isHovering ? 2.5 : 1
 
   return (
     <>
-      {/* Outer Ring */}
       <motion.div
+        className="cursor-ring"
+        style={{ x: ringX, y: ringY }}
         animate={{
-          x: mousePosition.x - 16,
-          y: mousePosition.y - 16,
-          scale: isHovering ? 2.5 : 1,
-          backgroundColor: isHovering ? 'rgba(255, 255, 255, 1)' : 'rgba(255, 255, 255, 0)'
+          scale: ringScale,
+          backgroundColor: isHovering && !cursor ? 'rgba(255, 255, 255, 1)' : 'rgba(255, 255, 255, 0)'
         }}
-        transition={{
-          type: 'spring',
-          stiffness: 150,
-          damping: 15,
-          mass: 0.5
-        }}
-        style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          width: '32px',
-          height: '32px',
-          border: '1px solid rgba(255, 255, 255, 0.5)',
-          borderRadius: '50%',
-          pointerEvents: 'none',
-          zIndex: 999999999,
-          mixBlendMode: 'difference'
-        }}
+        transition={{ type: 'spring', stiffness: 300, damping: 22, mass: 0.5 }}
       />
-
-      {/* Inner Dot */}
       <motion.div
-        animate={{
-          x: mousePosition.x - 4,
-          y: mousePosition.y - 4,
-          opacity: isHovering ? 0 : 1,
-          scale: isHovering ? 0 : 1
-        }}
-        transition={{
-          type: 'tween',
-          ease: 'backOut',
-          duration: 0.15
-        }}
-        style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          width: '8px',
-          height: '8px',
-          backgroundColor: '#fff',
-          borderRadius: '50%',
-          pointerEvents: 'none',
-          zIndex: 999999999,
-          mixBlendMode: 'difference'
-        }}
+        className="cursor-dot"
+        style={{ x, y }}
+        animate={{ opacity: isHovering && !cursor ? 0 : 1, scale: isHovering && !cursor ? 0 : 1 }}
+        transition={{ duration: 0.15 }}
       />
+      <AnimatePresence>
+        {cursor === 'pull' && (
+          <motion.div
+            className="cursor-label"
+            style={{ x: ringX, y: ringY }}
+            initial={{ opacity: 0, scale: 0.7 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.7 }}
+            transition={{ duration: 0.16 }}
+          >
+            Pull
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   )
 }

@@ -1,11 +1,14 @@
 export const featuredProjects = [
   {
     id: 'diamond-fibre',
+    // Quilting stitches, in the brand's copper
+    strand: { shape: 'quilt', tint: '#b57a5c', tab: '#d4532a' },
     title: 'Diamond Fibre',
     role: 'Brand Website Design & Development',
-    image: '/diamond-fibre-main.png',
-    image1: '/diamond-fibre-products.png',
-    image2: '/diamond-fibre-craft.png',
+    image: '/shots/diamond-fibre-home.webp',
+    image1: '/shots/diamond-fibre-products.webp',
+    image2: '/shots/diamond-fibre-craft.webp',
+    short: 'A website for a mattress and bedding maker, for families and bulk buyers.',
     desc: 'Brand website design and development for a bedding and mattress manufacturer, bridging retail discovery with direct B2B wholesale supply.',
     tags: ['Brand Website', 'UI/UX Design', 'Web Development', 'B2B & Retail'],
     intro: 'Diamond Fibre is a family-owned bedding and mattress manufacturer established in Ratlam, Madhya Pradesh, producing cotton gaddas, boxed-edge mattresses, fiber pillows, winter razais, and mink blankets. The website was designed and built to showcase the brand’s four core manufacturing categories and create a clear inquiry path for retail customers and bulk resellers.',
@@ -16,13 +19,13 @@ export const featuredProjects = [
     windowUrl: 'diamondfibre.shop',
     composition: {
       primary: {
-        image: '/diamond-fibre-main.png',
+        image: '/shots/diamond-fibre-home.webp',
         url: 'diamondfibre.shop',
         isSecure: true,
         alt: 'Diamond Fibre Homepage & Hero Interface'
       },
       secondary: {
-        image: '/diamond-fibre-craft.png',
+        image: '/shots/diamond-fibre-craft.webp',
         url: 'About & Craft',
         isSecure: false,
         alt: 'Diamond Fibre Brand Story & Craftsmanship'
@@ -31,11 +34,14 @@ export const featuredProjects = [
   },
   {
     id: 'aluxsystem',
+    // An aluminium window frame
+    strand: { shape: 'window', tint: '#a4abb3', tab: '#3fdc3a' },
     title: 'ALUXSYSTEM',
     role: 'Product Design & Architecture',
-    image: '/Screenshot (159).png',
-    image1: '/Screenshot (160).png',
-    image2: '/Screenshot (157).png',
+    image: '/shots/aluxsystem-dashboard.webp',
+    image1: '/shots/aluxsystem-analytics.webp',
+    image2: '/shots/aluxsystem-detail.webp',
+    short: 'A live SaaS ERP for people who make aluminium windows and doors.',
     desc: 'An independent SaaS ERP platform designed and built for aluminium window and door fabricators to streamline workflow, site tracking, and quotations.',
     tags: ['SaaS ERP', 'UI/UX Design', 'Product Architecture', 'Web Application'],
     intro: 'ALUXSYSTEM was developed to solve real-world operational challenges in aluminium fabrication. Rather than stopping at UI mockups, the project encompassed end-to-end product thinking, user workflows, quote pipelines, and active site management.',
@@ -46,13 +52,13 @@ export const featuredProjects = [
     windowUrl: 'app.aluxsystem.in',
     composition: {
       primary: {
-        image: '/Screenshot (159).png',
+        image: '/shots/aluxsystem-dashboard.webp',
         url: 'app.aluxsystem.in',
         isSecure: true,
         alt: 'ALUXSYSTEM Operational SaaS Dashboard'
       },
       secondary: {
-        image: '/Screenshot (160).png',
+        image: '/shots/aluxsystem-analytics.webp',
         url: 'Analytics & Pipeline',
         isSecure: false,
         alt: 'ALUXSYSTEM Analytics & Follow-up Pipelines'
@@ -61,11 +67,36 @@ export const featuredProjects = [
   },
   {
     id: 'dayora',
+    // The app changes its tone, so the page can too. Labels are the app's own.
+    moods: [
+      {
+        id: 'evening',
+        label: 'Evening',
+        strand: { shape: 'evening', tint: '#3fa8a4', tab: '#e2c25c' },
+        primary: { image: '/shots/dayora-tasks.webp', alt: 'Dayora task list in its calm evening mood' },
+        secondary: {
+          image: '/shots/dayora-evening-says.webp',
+          url: 'What it tells you',
+          alt: 'Dayora says: You’re doing well. Focus on the next item.'
+        }
+      },
+      {
+        id: 'panic',
+        label: 'Late Night Panic',
+        strand: { shape: 'panic', tint: '#e2413a', tab: '#ff8f1f' },
+        primary: { image: '/shots/dayora-detail.webp', alt: 'Dayora task list in its Late Night Panic mood' },
+        secondary: {
+          image: '/shots/dayora-panic-says.webp',
+          alt: 'Dayora says: It’s late. You’re pretending to be productive. Go to sleep.'
+        }
+      }
+    ],
     title: 'Dayora',
     role: 'Productivity Web App',
-    image: '/main ui.png',
-    image1: '/analtics.png',
-    image2: '/Screenshot 2026-01-13 235110.png',
+    image: '/shots/dayora-tasks.webp',
+    image1: '/shots/dayora-analytics.webp',
+    image2: '/shots/dayora-detail.webp',
+    short: 'A to-do app concept that is honest about how your day is really going.',
     desc: 'A behavior-driven productivity app concept in Figma, designed to improve daily focus and task execution through emotional accountability and adaptive feedback.',
     tags: ['Web App', 'Figma', 'User Research'],
     intro: 'Dayora is a behavior-driven productivity web app designed to address procrastination by focusing on emotional and visual accountability rather than traditional neutral to-do lists. The product adapts its tone, feedback, and UI states based on user behavior, productivity levels, and time of day, creating a more honest and responsive productivity experience.',
@@ -76,13 +107,13 @@ export const featuredProjects = [
     windowUrl: 'Dayora Web App',
     composition: {
       primary: {
-        image: '/main ui.png',
+        image: '/shots/dayora-tasks.webp',
         url: 'Dayora Web App',
         isSecure: true,
         alt: 'Dayora Behavior-Driven Productivity Task Workspace'
       },
       secondary: {
-        image: '/analtics.png',
+        image: '/shots/dayora-analytics.webp',
         url: 'Analytics & Reports',
         isSecure: false,
         alt: 'Dayora Habit Analytics & Report Dashboard'
@@ -96,9 +127,9 @@ export const archiveProjects = [
     id: 'unroll',
     title: 'Unroll',
     role: 'Subscription Management',
-    image: '/Unroll1 (3).png',
-    image1: '/Unroll1 (2).png',
-    image2: '/Unroll1 (1).png',
+    image: '/shots/unroll-1.webp',
+    image1: '/shots/unroll-2.webp',
+    image2: '/shots/unroll-3.webp',
     desc: 'Designed a subscription tracking app using user research (50+ users) and Figma based prototyping.',
     tags: ['Mobile UI', 'Prototyping', 'Usability Testing'],
     intro: 'With the rapid growth of digital services, users today manage multiple subscriptions across entertainment, productivity, fitness, and education platforms. While these services add convenience, they often lead to forgotten trials, unnoticed renewals, and recurring charges that users struggle to track. Unroll is a subscription-tracking app concept designed to help users gain clarity, reduce financial leaks, and feel more in control of their recurring expenses through a simple, mindful, and user-centric experience.',
@@ -111,7 +142,7 @@ export const archiveProjects = [
     id: 'wanderease',
     title: 'WanderEase',
     role: 'Travel App Design',
-    image: '/Homw Screen (1).jpg',
+    image: '/shots/wanderease-home.webp',
     image1: '/Bora Bora.png',
     image2: '/started.png',
     desc: 'WanderEase is a travel app concept that simplifies trip planning by keeping itineraries and bookings in one place.',
@@ -125,7 +156,7 @@ export const archiveProjects = [
     id: 'shoewave',
     title: 'Shoewave',
     role: 'E-Commerce App',
-    image: '/Home.png',
+    image: '/shots/shoewave-home.webp',
     image1: '/home layout.png',
     image2: '/Product Detail 16.png',
     desc: 'Shoewave is an e-commerce app concept for a modern shoe brand, designed to give users a stylish and seamless shopping experience.',

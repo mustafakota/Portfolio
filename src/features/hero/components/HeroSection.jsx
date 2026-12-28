@@ -1,320 +1,184 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { motion } from 'framer-motion'
+import { KNOT_PATH } from '../knotShape'
+import { hasFinePointer, opening, prefersReducedMotion, useOpening } from '../openingStore'
+
+const NAME = 'MUSTAFA'
+
+// How far each letter sits from where it should be while the knot is tangled.
+// y is a share of the letter height, r is degrees.
+const MISPLACED = [
+  { y: 0.05, r: -3 },
+  { y: -0.07, r: 2 },
+  { y: 0.09, r: 4 },
+  { y: -0.04, r: -5 },
+  { y: 0.08, r: 3 },
+  { y: -0.09, r: -2 },
+  { y: 0.04, r: 5 }
+]
+
+const scrollToSection = (event, target) => {
+  event.preventDefault()
+  if (window.lenis) window.lenis.scrollTo(target, { duration: 1.5 })
+  else document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' })
+}
 
 export default function HeroSection() {
-  const containerRef = useRef()
-  const imageRef = useRef()
-  const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768
-  const baseDelay = isMobile ? 1.4 : 3.2
+  const rootRef = useRef(null)
+  const offRef = useRef(null)
+  const { revealed, solved, available } = useOpening()
 
+  // Entrance, once the loader opens
   useEffect(() => {
-    let ctx = gsap.context(() => {
-      gsap.to('.hero-letter', {
-        y: 0,
-        duration: isMobile ? 1.0 : 1.5,
-        stagger: 0.05,
-        ease: 'expo.out',
-        delay: baseDelay + (isMobile ? 0.2 : 0.3)
-      })
-
-      gsap.fromTo(
-        imageRef.current,
-        { opacity: 0, scale: 1.05, clipPath: 'inset(100% 0 0 0)' },
-        {
-          opacity: 1,
-          scale: 1,
-          clipPath: 'inset(0% 0 0 0)',
-          duration: isMobile ? 1.0 : 1.5,
-          ease: 'power3.inOut',
-          delay: baseDelay + (isMobile ? 0.3 : 1.0)
-        }
-      )
-
-      gsap.to('.hero-line', {
-        y: 0,
-        duration: isMobile ? 0.9 : 1.2,
-        stagger: 0.08,
-        ease: 'power4.out',
-        delay: baseDelay + (isMobile ? 0.5 : 1.3)
-      })
-    }, containerRef)
-
+    if (!revealed) return
+    const ctx = gsap.context(() => {
+      if (prefersReducedMotion()) {
+        gsap.set('.opening-letter, .opening-rise', { opacity: 1, y: 0 })
+        return
+      }
+      const size = parseFloat(getComputedStyle(rootRef.current.querySelector('.opening-name')).fontSize)
+      const tangled = !opening.get().solved
+      gsap
+        .timeline({ defaults: { ease: 'expo.out' } })
+        .fromTo('.opening-portrait', { opacity: 0 }, { opacity: 1, duration: 0.9, ease: 'power2.out' }, 0)
+        .fromTo(
+          '.opening-letter',
+          { opacity: 0, y: size * 0.7, rotation: (i) => MISPLACED[i].r * 3 },
+          {
+            opacity: 1,
+            y: (i) => (tangled ? MISPLACED[i].y * size : 0),
+            rotation: (i) => (tangled ? MISPLACED[i].r : 0),
+            duration: 1.3,
+            stagger: 0.05
+          },
+          0.25
+        )
+        .fromTo('.opening-rise', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1.1, stagger: 0.07 }, 0.6)
+    }, rootRef)
     return () => ctx.revert()
-  }, [isMobile, baseDelay])
+  }, [revealed])
+
+  // The letters fall into line when the knot comes loose, and drift again when it's re-tangled
+  const settled = useRef(false)
+  useEffect(() => {
+    if (!revealed || prefersReducedMotion()) return
+    if (!settled.current && !solved) return
+    settled.current = true
+
+    const root = rootRef.current
+    const size = parseFloat(getComputedStyle(root.querySelector('.opening-name')).fontSize)
+    const letters = root.querySelectorAll('.opening-letter')
+    const readout = offRef.current
+    const updateReadout = () => {
+      let off = 0
+      letters.forEach((letter) => (off = Math.max(off, Math.abs(gsap.getProperty(letter, 'y')))))
+      readout.textContent = `${Math.round(off)} px off`
+    }
+
+    const tl = gsap.timeline()
+    if (solved) {
+      tl.set('.opening-guide', { opacity: 1 })
+        .fromTo('.opening-guide', { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: 'expo.inOut' }, 0.15)
+        .to(readout, { opacity: 1, duration: 0.3 }, 0.5)
+        .to(
+          letters,
+          {
+            y: 0,
+            rotation: 0,
+            opacity: 1,
+            duration: 1,
+            stagger: { each: 0.07, from: 'end' },
+            ease: 'back.out(1.6)',
+            overwrite: true,
+            onUpdate: updateReadout
+          },
+          0.6
+        )
+        .to(['.opening-guide', readout], { opacity: 0, duration: 0.6 }, 2.9)
+    } else {
+      tl.to(letters, {
+        y: (i) => MISPLACED[i].y * size,
+        rotation: (i) => MISPLACED[i].r,
+        duration: 1.1,
+        stagger: 0.04,
+        ease: 'back.out(1.4)',
+        overwrite: true
+      })
+      tl.to(['.opening-guide', readout], { opacity: 0, duration: 0.2 }, 0)
+    }
+    return () => tl.kill()
+  }, [solved, revealed])
+
+  const hint = hasFinePointer() ? 'Pull the orange tab.' : 'Tap the knot.'
 
   return (
-    <section
-      id="home"
-      ref={containerRef}
-      className="section-container hero-section"
-      style={{
-        minHeight: '100vh',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-        alignItems: 'center',
-        paddingTop: '160px',
-        overflow: 'hidden'
-      }}
-    >
-      {/* Hero Composition */}
-      <div
-        className="hero-composition"
-        style={{
-          position: 'relative',
-          width: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          marginBottom: '60px'
-        }}
-      >
-        {/* Subtitle */}
-        <motion.p
-          className="hero-subtitle"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: baseDelay, ease: 'power3.out' }}
-          style={{
-            textTransform: 'uppercase',
-            letterSpacing: '4px',
-            color: 'var(--text-secondary)',
-            fontSize: 'clamp(1rem, 2vw, 1.75rem)',
-            fontWeight: 700,
-            marginBottom: '24px',
-            position: 'relative',
-            zIndex: 3,
-            textAlign: 'center'
-          }}
-        >
-          Product Designer
-        </motion.p>
-
-        {/* Huge Name */}
-        <h1
-          className="hero-title"
-          aria-label="Mustafa Kota — Product Designer"
-          style={{
-            fontSize: 'clamp(5rem, 15vw, 15rem)',
-            fontFamily: "'Clash Display', sans-serif",
-            fontWeight: 700,
-            lineHeight: 0.8,
-            textTransform: 'uppercase',
-            textAlign: 'center',
-            color: 'var(--text-primary)',
-            position: 'absolute',
-            top: '50%',
-            left: '50%',
-            transform: 'translate(-50%, -50%)',
-            zIndex: 1,
-            whiteSpace: 'nowrap',
-            display: 'flex',
-            overflow: 'hidden',
-            paddingTop: '20px'
-          }}
-        >
-          <span className="sr-only">Mustafa Kota — Product Designer</span>
-          {['M', 'U', 'S', 'T', 'A', 'F', 'A'].map((letter, i) => (
-            <span
-              key={i}
-              className="hero-letter"
-              aria-hidden="true"
-              style={{
-                display: 'inline-block',
-                transform: 'translateY(110%)'
-              }}
-            >
-              {letter}
-            </span>
-          ))}
-        </h1>
-
-        {/* Portrait */}
-        <div
-          ref={imageRef}
-          className="hero-image"
-          style={{
-            width: 'clamp(200px, 25vw, 350px)',
-            height: 'clamp(300px, 35vw, 450px)',
-            borderRadius: '200px 200px 20px 20px',
-            overflow: 'hidden',
-            position: 'relative',
-            zIndex: 2,
-            boxShadow: '0 30px 60px rgba(0,0,0,0.5)',
-            border: '1px solid rgba(255,255,255,0.1)',
-            transform: 'translateY(40px)'
-          }}
-        >
+    <section id="home" ref={rootRef} className={`opening${solved ? ' is-solved' : ''}${available ? '' : ' is-flat'}`}>
+      <div className="opening-stage">
+        <div className="opening-portrait" data-strand="portrait">
           <img
-            src="/ChatGPT Image May 7, 2026, 05_54_45 PM.png"
-            alt="Mustafa Kota - Product Designer & UI/UX Specialist"
+            src="/portrait-840.webp"
+            srcSet="/portrait-480.webp 480w, /portrait-840.webp 840w"
+            sizes="(max-width: 900px) 60vw, 380px"
+            alt="Portrait of Mustafa Kota"
             loading="eager"
             fetchPriority="high"
             decoding="async"
-            width="1086"
-            height="1448"
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover'
-            }}
-          />
-
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background: 'linear-gradient(to top, rgba(13,13,14,0.6), transparent)'
-            }}
+            width="840"
+            height="1120"
+            draggable="false"
           />
         </div>
+
+        <h1 className="opening-name">
+          <span className="sr-only">Mustafa Kota, Product Designer</span>
+          <span className="opening-role opening-rise" aria-hidden="true">
+            Product Designer
+          </span>
+          <span className="opening-word" aria-hidden="true">
+            {[...NAME].map((letter, i) => (
+              <span key={i} className="opening-letter">
+                {letter}
+              </span>
+            ))}
+            <span className="opening-guide is-cap" />
+            <span className="opening-guide is-base" />
+            <span ref={offRef} className="opening-off" />
+          </span>
+        </h1>
       </div>
 
-      {/* Content */}
-      <motion.div
-        className="hero-content"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: baseDelay + (isMobile ? 0.4 : 1.4) }}
-        style={{
-          maxWidth: '800px',
-          margin: '0 auto',
-          textAlign: 'center',
-          position: 'relative',
-          zIndex: 3,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center'
-        }}
-      >
-        <h2
-          className="hero-headline"
-          style={{
-            fontSize: 'clamp(2rem, 4vw, 3rem)',
-            fontFamily: "'Clash Display', sans-serif",
-            marginBottom: '24px',
-            fontWeight: 500
-          }}
-        >
-          <div style={{ overflow: 'hidden', paddingBottom: '10px' }}>
-            <span
-              className="hero-line"
-              style={{
-                display: 'block',
-                transform: 'translateY(100%)'
-              }}
-            >
-              I Design and Build Digital Products
-            </span>
-          </div>
-
-          <div style={{ overflow: 'hidden', paddingBottom: '10px' }}>
-            <span
-              className="hero-line"
-              style={{
-                display: 'block',
-                transform: 'translateY(100%)',
-                color: 'var(--text-secondary)',
-                fontStyle: 'italic'
-              }}
-            >
-              That Solve Real Problems.
-            </span>
-          </div>
+      <div className="opening-copy">
+        <h2 className="opening-headline opening-rise">
+          I design and build digital products <span>that solve real problems.</span>
         </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: 1,
-            delay: baseDelay + (isMobile ? 0.6 : 2.0),
-            ease: 'power3.out'
-          }}
-          className="text-body hero-description"
-          style={{
-            maxWidth: '600px',
-            margin: '0 auto 48px',
-            fontSize: '1.125rem'
-          }}
-        >
-          Product Designer focused on UI/UX, product improvement,
-          customer-facing product experiences, and assisted
-          development.
-        </motion.p>
+        {available && (
+          <div className="opening-toggle-wrap opening-rise">
+            <p className="opening-caption" role="status">
+              {solved ? 'This is the part I do.' : `Every project starts like this. ${hint}`}
+            </p>
+            <button type="button" className="opening-toggle" onClick={() => opening.toggle?.()}>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+                <path className="is-knot" d={KNOT_PATH} transform="scale(0.24)" />
+                <path className="is-arch" d="M6 20.500V10a6 6 0 0 1 12 0v10.500Z" />
+              </svg>
+              {solved ? 'Tangle it again' : 'Untangle it'}
+            </button>
+          </div>
+        )}
 
-        {/* Buttons */}
-        <motion.div
-          className="hero-buttons"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: 1,
-            delay: baseDelay + (isMobile ? 0.7 : 2.2),
-            ease: 'power3.out'
-          }}
-          style={{
-            display: 'flex',
-            gap: '20px',
-            justifyContent: 'center',
-            flexWrap: 'wrap'
-          }}
-        >
-          <a
-            href="#projects"
-            onClick={(e) => {
-              e.preventDefault()
-              if (window.lenis) {
-                window.lenis.scrollTo('#projects', { duration: 1.5 })
-              } else {
-                document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' })
-              }
-            }}
-            style={{
-              padding: '16px 32px',
-              backgroundColor: 'var(--text-primary)',
-              color: 'var(--bg-color)',
-              borderRadius: '30px',
-              fontWeight: 500,
-              fontSize: '1rem',
-              transition: 'transform 0.3s ease',
-              cursor: 'pointer',
-              textDecoration: 'none',
-              display: 'inline-block'
-            }}
-          >
-            View Projects
-          </a>
-
-          <a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault()
-              if (window.lenis) {
-                window.lenis.scrollTo('#contact', { duration: 1.5 })
-              } else {
-                document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })
-              }
-            }}
-            className="glass-panel"
-            style={{
-              padding: '16px 32px',
-              color: 'var(--text-primary)',
-              borderRadius: '30px',
-              fontWeight: 500,
-              fontSize: '1rem',
-              transition: 'background 0.3s ease',
-              cursor: 'pointer',
-              textDecoration: 'none',
-              display: 'inline-block'
-            }}
-          >
-            Contact Me
-          </a>
-        </motion.div>
-      </motion.div>
+        <div className="opening-side opening-rise">
+          <p>Product design, UI/UX and front-end, from the first rough idea to the thing people use.</p>
+          <div className="opening-actions">
+            <a className="is-primary" href="#projects" onClick={(e) => scrollToSection(e, '#projects')}>
+              View projects
+            </a>
+            <a href="#contact" onClick={(e) => scrollToSection(e, '#contact')}>
+              Contact me
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
   )
 }

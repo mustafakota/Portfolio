@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ERP UX Design: Lessons From a Real Project | Mustafa Kota</title>
+  <meta name="description"
+    content="How to design an ERP people want to use. Seven practical lessons from designing ALUXSYSTEM for window and door makers, with questions you can ask your team." />
+  <link rel="canonical" href="https://www.mustafakota.site/guides/erp-ux-design/" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="Mustafa Kota" />
+  <meta name="theme-color" content="#0d0d0e" />
+  <!-- The visitor's theme, set before anything is drawn. Dark unless they chose light. -->
+  <script>
+    try { if (localStorage.getItem('theme') === 'light') { document.documentElement.dataset.theme = 'light'; document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#f0f0f2') } } catch { /* storage blocked: stay dark */ }
+  </script>
+
+  <!-- Favicon References -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Mustafa Kota" />
+  <meta property="og:title" content="How to design an ERP people want to use" />
+  <meta property="og:description"
+    content="Seven practical lessons from designing ALUXSYSTEM, with questions to ask your team." />
+  <meta property="og:url" content="https://www.mustafakota.site/guides/erp-ux-design/" />
+  <meta property="og:image" content="https://www.mustafakota.site/share/erp-ux-design.jpg" />
+  <meta property="og:image:secure_url" content="https://www.mustafakota.site/share/erp-ux-design.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Start with what people forget: a stack of late phone calls held together by a chrome strand" />
+
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to design an ERP people want to use" />
+  <meta name="twitter:description"
+    content="Seven practical lessons from designing ALUXSYSTEM, with questions to ask your team." />
+  <meta name="twitter:image" content="https://www.mustafakota.site/share/erp-ux-design.jpg" />
+
+  <!-- Inter & Clash Display Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="dns-prefetch" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet">
+
+  <!-- Case Study Stylesheet -->
+  <link rel="stylesheet" href="/src/styles/case-study.css" />
+
+  <!-- Structured Data: Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.mustafakota.site/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "ERP UX Design Guide",
+            "item": "https://www.mustafakota.site/guides/erp-ux-design/"
+          }
+        ]
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.mustafakota.site/guides/erp-ux-design/#article",
+        "headline": "ERP UX design: seven lessons from a real project",
+        "description": "How to design an ERP people want to use. Seven practical lessons from designing ALUXSYSTEM for window and door makers, with questions you can ask your team.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.mustafakota.site/#person",
+          "name": "Mustafa Kota",
+          "url": "https://www.mustafakota.site/"
+        },
+        "mainEntityOfPage": "https://www.mustafakota.site/guides/erp-ux-design/",
+        "image": "https://www.mustafakota.site/share/erp-ux-design.jpg",
+        "datePublished": "2026-12-28",
+        "dateModified": "2026-12-28"
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0PCWCNNVTW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-0PCWCNNVTW');
+  </script>
+</head>
+
+<body class="case-study-page" id="top">
+  <!-- Top Navigation Header -->
+  <header class="cs-header">
+    <a href="/" class="cs-logo" aria-label="Mustafa Kota Homepage">Mustafa.</a>
+    <div class="cs-nav-actions">
+      <a href="/#projects" class="cs-back-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        Back to Portfolio
+      </a>
+      <a href="mailto:mustafakota88@gmail.com?subject=ERP%20Design" class="cs-contact-btn">Get in Touch</a>
+    </div>
+  </header>
+
+  <!-- Breadcrumbs -->
+  <nav class="cs-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="sep">/</span>
+    <span class="current">ERP UX Design Guide</span>
+  </nav>
+
+  <main class="cs-main">
+    <header class="cs-hero">
+      <span class="cs-badge">Guide • 4 minute read</span>
+      <h1 class="cs-title">How to design an ERP people want to use</h1>
+      <p class="cs-lead">An ERP is the software a business runs on: customers, quotes, orders and stock in one place. I designed one for people who make aluminium windows and doors. These are the lessons I would use again.</p>
+    </header>
+
+    <article class="cs-article">
+      <section class="cs-section">
+        <h2>1. Look at how the work is done today</h2>
+        <p>Workshops that make windows and doors already had a system before ALUXSYSTEM. It was just spread over paper notes, spreadsheets, calculators and WhatsApp.</p>
+        <p>Each of those tools is there for a reason. Paper is quick on a building site. WhatsApp is where the customer already is. If your ERP is slower than the paper, people will go back to the paper.</p>
+        <p><strong>Try this:</strong> ask someone to show you the last job they finished, from the first message to the final payment. Note every place they had to write the same thing twice.</p>
+      </section>
+
+      <section class="cs-section">
+        <h2>2. Start with what people forget</h2>
+        <p>It’s tempting to begin with a list of features. I found it more useful to ask what goes wrong. For ALUXSYSTEM, three problems stood out:</p>
+        <ul>
+          <li>A promise to call on Monday stayed inside one person’s chat.</li>
+          <li>Quotes went out late, because sizes, glass, parts and labour were worked out by hand every time.</li>
+          <li>Nobody saw everything, because progress was spread over separate messages.</li>
+        </ul>
+        <p>These told me what the product had to do first. A feature that solves none of your main problems can probably wait.</p>
+      </section>
+
+      <section class="cs-section">
+        <h2>3. Make the first screen answer one question</h2>
+        <p>Many dashboards open with charts. But someone starting their day needs to know what to do next. In ALUXSYSTEM the question is “who is waiting for me?”</p>
+        <p>Late calls are the only red box in their row, so your eye goes there first. Every late customer has a button, so you can update them without opening another page. When there is nothing left, the screen says “You’re all caught up”.</p>
+        <a href="/work/aluxsystem/" class="cs-shot">
+          <img src="/shots/aluxsystem-dashboard.webp" srcset="/shots/aluxsystem-dashboard-960.webp 960w, /shots/aluxsystem-dashboard.webp 1920w" sizes="(max-width: 900px) 90vw, 820px" width="1920" height="1080" alt="ALUXSYSTEM dashboard where late follow-ups are the only red box" loading="lazy" />
+          <span>Try a small version in the case study →</span>
+        </a>
+      </section>
+
+      <section class="cs-section">
+        <h2>4. Use red only when something is late</h2>
+        <p>If five things on a screen are red, none of them is urgent. Keep your strongest colour for the one thing that needs action, and let everything else stay quiet.</p>
+        <p>Colour also shouldn’t work alone. Some people can’t tell red from green, so add words such as “Late by 2 days”.</p>
+      </section>
+
+      <section class="cs-section">
+        <h2>5. Give owners answers, not only charts</h2>
+        <p>The person entering quotes and the person who owns the business need different things. For the owner, I built the analytics page around three questions:</p>
+        <ul>
+          <li>Do new sites get a quote?</li>
+          <li>What happens after the quote?</li>
+          <li>How much did we win?</li>
+        </ul>
+        <p>Write the question first, then choose the simplest thing that answers it. Often that is one number.</p>
+      </section>
+
+      <section class="cs-section">
+        <h2>6. Design the awkward moments early</h2>
+        <p>Design files are usually full of perfect data. Real work isn’t. With the developers, I planned for empty lists and for sizes that are too big to make.</p>
+        <p>For each screen, check what happens when there is nothing to show, when there is far too much, and when someone types a number that can’t be right. The message should say what is wrong and how to fix it.</p>
+      </section>
+
+      <section class="cs-section">
+        <h2>7. Let the people who use it change it</h2>
+        <p>When the people who prepare quotes tried the product, their feedback changed where buttons sit, the order you move through a form, and when a warning appears.</p>
+        <p>These sound like small changes. But when someone fills in the same form all day, the order of the fields matters a lot. Watch people do a real task, and stay quiet while they do it.</p>
+      </section>
+
+      <section class="cs-section">
+        <h2>Questions to ask before you design an ERP</h2>
+        <p>Copy these into your first meeting.</p>
+        <ul>
+          <li>What do you check first in the morning?</li>
+          <li>What was the last thing that got forgotten, and what did it cost you?</li>
+          <li>Which numbers do you write down more than once?</li>
+          <li>Who asks you for updates, and how do you answer them?</li>
+          <li>What do you still do on paper, and why does paper work better there?</li>
+          <li>What would make you stop using a new system after one week?</li>
+        </ul>
+      </section>
+
+      <section class="cs-section">
+        <h2>Where to begin</h2>
+        <p>You don’t have to fix everything at once. Pick the one thing that gets forgotten most, design a single screen that makes it impossible to miss, and let people use it. Then do the next one.</p>
+      </section>
+    </article>
+
+    <footer class="cs-footer">
+      <div class="cs-footer-cta">
+        <h3>Working on an ERP or dashboard?</h3>
+        <p>Tell me what keeps getting forgotten. <a href="/services/saas-design/">See how I design work software</a>.</p>
+        <a href="mailto:mustafakota88@gmail.com?subject=ERP%20Design" class="cs-primary-cta">Tell me about your product <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+        <!--whatsapp: Hi Mustafa, I read your ERP guide. I have a product in mind.-->
+      </div>
+
+      <nav class="cs-project-nav" aria-label="More">
+        <a href="/work/aluxsystem/">
+          ← The full story
+          <strong>ALUXSYSTEM case study</strong>
+        </a>
+        <a href="/services/saas-design/" style="text-align: right;">
+          Work with me →
+          <strong>SaaS Product Design</strong>
+        </a>
+      </nav>
+    </footer>
+  </main>
+
+  <!--footer-->
+</body>
+
+</html>
